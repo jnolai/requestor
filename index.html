@@ -455,7 +455,6 @@
 
       <div class="action-bar">
         <div class="action-group">
-          <button type="button" id="toggleNricBtn" class="btn-primary">Paparkan NRIC</button>
           <button type="button" id="viewCardsBtn" class="btn-secondary is-active">Paparan Kad</button>
           <button type="button" id="viewTableBtn" class="btn-secondary">Paparan Jadual</button>
         </div>
@@ -478,9 +477,7 @@
               <th>Employee ID</th>
               <th>Job Title</th>
               <th>Dept Name</th>
-              <th>NRIC</th>
               <th>Role Name</th>
-              <th>System Name</th>
             </tr>
           </thead>
           <tbody id="tableBody"></tbody>
@@ -608,7 +605,6 @@
     const roleFilter = document.getElementById("roleFilter");
     const chipAll = document.getElementById("chipAll");
     const chipRequestor = document.getElementById("chipRequestor");
-    const toggleNricBtn = document.getElementById("toggleNricBtn");
     const nricStatusIndicator = document.getElementById("nricStatusIndicator");
     const viewCardsBtn = document.getElementById("viewCardsBtn");
     const viewTableBtn = document.getElementById("viewTableBtn");
@@ -704,15 +700,8 @@
     }
 
     function syncNricUi() {
-      if (state.hideNric) {
-        toggleNricBtn.textContent = "Paparkan NRIC";
-        toggleNricBtn.classList.remove("is-active");
-        nricStatusIndicator.textContent = "NRIC: Disembunyikan secara lalai";
-      } else {
-        toggleNricBtn.textContent = "Sembunyikan NRIC";
-        toggleNricBtn.classList.add("is-active");
-        nricStatusIndicator.textContent = "NRIC: Sedang dipaparkan";
-      }
+      state.hideNric = true;
+      nricStatusIndicator.textContent = "NRIC: Disembunyikan";
     }
 
     function syncQuickChips() {
@@ -786,9 +775,7 @@
               <td>${escapeHtml(row.employeeId)}</td>
               <td>${escapeHtml(row.jobTitle)}</td>
               <td>${escapeHtml(row.deptName)}</td>
-              <td>${formatNric(row.nric)}</td>
               <td><span class="role-badge ${isRequestor ? "requestor" : ""}">${escapeHtml(row.roleName)}</span></td>
-              <td>${escapeHtml(row.systemName)}</td>
             </tr>
           `;
         }).join("");
@@ -863,11 +850,6 @@
 
     chipRequestor.addEventListener("click", () => {
       state.quickFilter = "requestor";
-      render();
-    });
-
-    toggleNricBtn.addEventListener("click", () => {
-      state.hideNric = !state.hideNric;
       render();
     });
 
