@@ -1,0 +1,933 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sistem Carian Matriks Pengguna DBKL</title>
+  <style>
+    :root {
+      --rose-primary: #E87EA1;
+      --rose-primary-hover: #DC6A90;
+      --rose-border: #F6B4CA;
+      --rose-soft-bg: #FFF2F6;
+      --rose-tint: #FFF9FB;
+      --surface-main: #FFFFFF;
+      --surface-card: #FDFBFC;
+      --text-primary: #262626;
+      --text-secondary: #666666;
+      --text-muted: #9E9E9E;
+      --line-subtle: #E5E5E5;
+      --radius-card: 12px;
+      --radius-btn: 8px;
+      --radius-chip: 999px;
+      --shadow-card: 0 2px 10px rgba(232, 126, 161, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 20px 16px 48px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background-color: var(--rose-tint);
+      color: var(--text-primary);
+      line-height: 1.5;
+    }
+
+    .app-container {
+      max-width: 1240px;
+      margin: 0 auto;
+    }
+
+    /* Header / Ringkasan Utama */
+    .header-box {
+      background: var(--surface-main);
+      border: 1.5px solid var(--rose-border);
+      border-radius: var(--radius-card);
+      padding: 20px 22px;
+      box-shadow: var(--shadow-card);
+      margin-bottom: 16px;
+    }
+
+    .header-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .header-title {
+      margin: 0;
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .header-subtitle {
+      margin: 2px 0 0;
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 12px;
+    }
+
+    .stat-card {
+      background: var(--surface-main);
+      border: 1.5px solid var(--rose-border);
+      border-radius: var(--radius-card);
+      padding: 12px 14px;
+      text-align: center;
+    }
+
+    .stat-label {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    .stat-value {
+      margin-top: 4px;
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: var(--rose-primary);
+    }
+
+    /* Panel Carian & Kawalan */
+    .control-panel {
+      background: var(--surface-main);
+      border: 1.5px solid var(--rose-border);
+      border-radius: var(--radius-card);
+      padding: 18px 20px;
+      box-shadow: var(--shadow-card);
+      margin-bottom: 16px;
+    }
+
+    .search-row {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    @media (max-width: 640px) {
+      .search-row {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .input-control,
+    .select-control {
+      width: 100%;
+      padding: 10px 13px;
+      font-size: 0.94rem;
+      color: var(--text-primary);
+      background: var(--surface-main);
+      border: 1.5px solid var(--rose-border);
+      border-radius: var(--radius-btn);
+      outline: none;
+      transition: border-color 0.2s ease, background-color 0.2s ease;
+    }
+
+    .input-control::placeholder {
+      color: var(--text-muted);
+    }
+
+    .input-control:focus,
+    .select-control:focus {
+      border-color: var(--rose-primary);
+      background-color: var(--rose-soft-bg);
+    }
+
+    .filters-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .field-group label {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      margin-bottom: 5px;
+    }
+
+    /* Quick Filter Chips */
+    .quick-filters {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      padding-top: 10px;
+      border-top: 1px solid var(--line-subtle);
+      margin-bottom: 14px;
+    }
+
+    .quick-label {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+      margin-right: 4px;
+    }
+
+    .chip-btn {
+      padding: 6px 14px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      border-radius: var(--radius-chip);
+      cursor: pointer;
+      transition: all 0.2s ease;
+      background: var(--surface-main);
+      color: var(--text-primary);
+      border: 1.5px solid var(--rose-border);
+    }
+
+    .chip-btn:hover {
+      background: var(--rose-soft-bg);
+    }
+
+    .chip-btn.active {
+      background: var(--rose-primary);
+      color: #FFFFFF;
+      border-color: var(--rose-primary);
+    }
+
+    /* Bar Tindakan (NRIC Toggle, Paparan Kad/Jadual, Eksport CSV, Reset) */
+    .action-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-top: 12px;
+      border-top: 1px solid var(--line-subtle);
+    }
+
+    .action-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn-primary {
+      padding: 9px 15px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      border-radius: var(--radius-btn);
+      border: 1.5px solid var(--rose-primary);
+      background: var(--rose-primary);
+      color: #FFFFFF;
+      cursor: pointer;
+      transition: background-color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .btn-primary:hover {
+      background: var(--rose-primary-hover);
+      border-color: var(--rose-primary-hover);
+    }
+
+    .btn-secondary {
+      padding: 9px 14px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      border-radius: var(--radius-btn);
+      border: 1.5px solid var(--rose-border);
+      background: var(--surface-main);
+      color: var(--text-primary);
+      cursor: pointer;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .btn-secondary:hover {
+      background: var(--rose-soft-bg);
+    }
+
+    .btn-secondary.is-active {
+      background: var(--rose-soft-bg);
+      border-color: var(--rose-primary);
+      color: var(--rose-primary);
+    }
+
+    .privacy-note {
+      font-size: 0.8rem;
+      color: var(--text-secondary);
+    }
+
+    /* Paparan Kad */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(330px, 1fr));
+      gap: 14px;
+    }
+
+    .record-card {
+      background: var(--surface-card);
+      border: 1.5px solid var(--rose-border);
+      border-radius: var(--radius-card);
+      padding: 16px;
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .card-name {
+      margin: 0;
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .card-meta {
+      font-size: 0.83rem;
+      color: var(--text-secondary);
+      margin-top: 3px;
+    }
+
+    .detail-list {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 5px 10px;
+      font-size: 0.85rem;
+      padding: 10px 0;
+      border-top: 1px solid var(--line-subtle);
+      border-bottom: 1px solid var(--line-subtle);
+    }
+
+    .detail-key {
+      font-weight: 600;
+      color: var(--text-secondary);
+    }
+
+    .detail-val {
+      color: var(--text-primary);
+      word-break: break-word;
+    }
+
+    .nric-masked {
+      color: var(--text-muted);
+      font-style: italic;
+      letter-spacing: 0.04em;
+    }
+
+    .role-badge {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: var(--radius-chip);
+      font-size: 0.8rem;
+      font-weight: 600;
+      background: var(--rose-soft-bg);
+      color: var(--text-primary);
+      border: 1px solid var(--rose-border);
+    }
+
+    .role-badge.requestor {
+      background: var(--rose-primary);
+      color: #FFFFFF;
+      border-color: var(--rose-primary);
+    }
+
+    /* Paparan Jadual */
+    .table-wrapper {
+      background: var(--surface-main);
+      border: 1.5px solid var(--rose-border);
+      border-radius: var(--radius-card);
+      overflow-x: auto;
+      box-shadow: var(--shadow-card);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.86rem;
+    }
+
+    th, td {
+      padding: 10px 12px;
+      text-align: left;
+      border-bottom: 1px solid var(--line-subtle);
+      vertical-align: top;
+    }
+
+    th {
+      background: var(--rose-soft-bg);
+      color: var(--text-primary);
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    tr:hover td {
+      background: var(--rose-tint);
+    }
+
+    .empty-state {
+      background: var(--surface-main);
+      border: 1.5px solid var(--rose-border);
+      border-radius: var(--radius-card);
+      padding: 36px 20px;
+      text-align: center;
+      color: var(--text-secondary);
+    }
+
+    .hidden {
+      display: none !important;
+    }
+  </style>
+</head>
+<body>
+  <div class="app-container">
+    <!-- Header & Statistik -->
+    <header class="header-box">
+      <div class="header-top">
+        <div>
+          <h1 class="header-title">Sistem Carian Matriks Pengguna DBKL</h1>
+          <p class="header-subtitle">Semakan capaian peranan, jabatan, ID kakitangan dan sistem DBKL</p>
+        </div>
+        <span class="privacy-note" id="nricStatusIndicator">NRIC: Disembunyikan secara lalai</span>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-label">Jumlah Rekod Dipaparkan</div>
+          <div class="stat-value" id="statVisibleRows">0</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Kakitangan Unik</div>
+          <div class="stat-value" id="statUniqueUsers">0</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Rekod Requestor</div>
+          <div class="stat-value" id="statRequestorRows">0</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Jumlah Rekod Induk</div>
+          <div class="stat-value" id="statTotalRows">0</div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Panel Carian & Penapis -->
+    <section class="control-panel" aria-label="Kawalan Carian dan Penapis">
+      <div class="search-row">
+        <input
+          type="text"
+          id="searchInput"
+          class="input-control"
+          placeholder="Cari nama penuh, Employee ID, jawatan, jabatan, Role Name atau System Name..."
+          autocomplete="off"
+        />
+        <button type="button" id="resetBtn" class="btn-secondary">Set Semula Penapis</button>
+      </div>
+
+      <div class="filters-grid">
+        <div class="field-group">
+          <label for="deptFilter">Jabatan (Dept Name)</label>
+          <select id="deptFilter" class="select-control">
+            <option value="">Semua Jabatan</option>
+          </select>
+        </div>
+
+        <div class="field-group">
+          <label for="systemFilter">Sistem (System Name)</label>
+          <select id="systemFilter" class="select-control">
+            <option value="">Semua Sistem</option>
+          </select>
+        </div>
+
+        <div class="field-group">
+          <label for="roleFilter">Peranan (Role Name)</label>
+          <select id="roleFilter" class="select-control">
+            <option value="">Semua Peranan</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Penapis Pantas -->
+      <div class="quick-filters">
+        <span class="quick-label">Penapis Pantas:</span>
+        <button type="button" class="chip-btn active" id="chipAll" data-quick="all">Semua Rekod</button>
+        <button type="button" class="chip-btn" id="chipRequestor" data-quick="requestor">Role Name: Requestor</button>
+      </div>
+
+      <!-- Bar Kawalan Paparan & Eksport -->
+      <div class="action-bar">
+        <div class="action-group">
+          <button type="button" id="toggleNricBtn" class="btn-primary">Paparkan NRIC</button>
+          <button type="button" id="viewCardsBtn" class="btn-secondary is-active">Paparan Kad</button>
+          <button type="button" id="viewTableBtn" class="btn-secondary">Paparan Jadual</button>
+        </div>
+
+        <div class="action-group">
+          <button type="button" id="exportCsvBtn" class="btn-secondary">Eksport CSV</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Kandungan Hasil -->
+    <main>
+      <div id="cardsContainer" class="cards-grid"></div>
+
+      <div id="tableContainer" class="table-wrapper hidden">
+        <table>
+          <thead>
+            <tr>
+              <th>Bil.</th>
+              <th>Full Name</th>
+              <th>Employee ID</th>
+              <th>Job Title</th>
+              <th>Dept Name</th>
+              <th>NRIC</th>
+              <th>Role Name</th>
+              <th>System Name</th>
+            </tr>
+          </thead>
+          <tbody id="tableBody"></tbody>
+        </table>
+      </div>
+
+      <div id="emptyState" class="empty-state hidden">
+        Tiada rekod matriks pengguna yang sepadan dengan carian atau penapis semasa.
+      </div>
+    </main>
+  </div>
+
+  <script>
+    // Data sampel rujukan struktur matriks pengguna DBKL
+    // Anda boleh menggantikan atau menyuntik data penuh CSV/JSON ke dalam tatasusunan MATRIX_DATA.
+    const MATRIX_DATA = [
+      {
+        fullName: "MASLINA BINTI MIOR KAMARUDDIN",
+        employeeId: "00007420",
+        jobTitle: "PEMBANTU TADBIR (KEWANGAN)",
+        deptName: "PEJ CAW BANDAR TUN RAZAK",
+        nric: "761019085320",
+        roleName: "User",
+        systemName: "DBKL Single-Sign-On System"
+      },
+      {
+        fullName: "MASLINA BINTI MIOR KAMARUDDIN",
+        employeeId: "00007420",
+        jobTitle: "PEMBANTU TADBIR (KEWANGAN)",
+        deptName: "PEJ CAW BANDAR TUN RAZAK",
+        nric: "761019085320",
+        roleName: "KTSC: Kutipan - Penyelia (Supervisor) Kaunter",
+        systemName: "DBKL Revenue and Asset Management System"
+      },
+      {
+        fullName: "NUR RAFIZAH BINTI MAD ZON",
+        employeeId: "00007740",
+        jobTitle: "PEM. TADBIR PEKERANIAN/OPERASI",
+        deptName: "INSTITUT LTHN DBKL - IDB",
+        nric: "780601055382",
+        roleName: "Requestor",
+        systemName: "DBKL Single-Sign-On System"
+      },
+      {
+        fullName: "NUR HAYATI BINTI ISMAIL",
+        employeeId: "00007710",
+        jobTitle: "PENOLONG PEGAWAI TADBIR",
+        deptName: "JBT KESIHATAN & ALAM SEKITAR",
+        nric: "720204085268",
+        roleName: "Requestor",
+        systemName: "DBKL Single-Sign-On System"
+      },
+      {
+        fullName: "NORZENITH DIABU BINTI SHAHBUDIN",
+        employeeId: "00013371",
+        jobTitle: "PEGAWAI TEKNOLOGI MAKLUMAT",
+        deptName: "JABATAN KEWANGAN",
+        nric: "810518105400",
+        roleName: "Requestor",
+        systemName: "DBKL Single-Sign-On System"
+      },
+      {
+        fullName: "NORZENITH DIABU BINTI SHAHBUDIN",
+        employeeId: "00013371",
+        jobTitle: "PEGAWAI TEKNOLOGI MAKLUMAT",
+        deptName: "JABATAN KEWANGAN",
+        nric: "810518105400",
+        roleName: "Admin",
+        systemName: "DBKL Single-Sign-On System"
+      },
+      {
+        fullName: "HYZADIANA BINTI ARIF ARIFFIN",
+        employeeId: "00011793",
+        jobTitle: "PENOLONG AKAUNTAN",
+        deptName: "JBT PERANCANGAN INFRASTRUKTUR",
+        nric: "840208145420",
+        roleName: "Requestor",
+        systemName: "DBKL Single-Sign-On System"
+      },
+      {
+        fullName: "NORASIKIN BINTI JAMALUDIN",
+        employeeId: "00006497",
+        jobTitle: "PENOLONG PEGAWAI TADBIR",
+        deptName: "INSTITUT LTHN DBKL - IDB",
+        nric: "720919085958",
+        roleName: "Requestor",
+        systemName: "DBKL Single-Sign-On System"
+      },
+      {
+        fullName: "INTAN FARDHIHA BINTI NOOR HALIMI",
+        employeeId: "00012778",
+        jobTitle: "PENOLONG PEGAWAI TADBIR",
+        deptName: "JBT INTEGRITI",
+        nric: "820410065370",
+        roleName: "Requestor",
+        systemName: "DBKL Single-Sign-On System"
+      },
+      {
+        fullName: "NOR AFZA BT. AHMAD @MD. LUDIN",
+        employeeId: "00007346",
+        jobTitle: "PENOLONG PEGAWAI TADBIR",
+        deptName: "JBT KAWALAN BANGUNAN",
+        nric: "710330025240",
+        roleName: "Requestor",
+        systemName: "DBKL Single-Sign-On System"
+      },
+      {
+        fullName: "SYARIFAH RUQAYYAH HUZAIFAH BINTI SYED BADRUL HISHAM",
+        employeeId: "00018226",
+        jobTitle: "PENOLONG AKAUNTAN",
+        deptName: "JBT AUDIT DALAM",
+        nric: "900822035266",
+        roleName: "Requestor",
+        systemName: "DBKL Single-Sign-On System"
+      },
+      {
+        fullName: "NOOR AMALIA BINTI MOHAMED ZAINAL ABIDIN",
+        employeeId: "00012930",
+        jobTitle: "PENOLONG PEGAWAI TADBIR",
+        deptName: "PE PENGURUSAN",
+        nric: "810901145800",
+        roleName: "Requestor",
+        systemName: "DBKL Single-Sign-On System"
+      }
+    ];
+
+    // Keadaan aplikasi
+    const state = {
+      search: "",
+      dept: "",
+      system: "",
+      role: "",
+      quickFilter: "all", // "all" | "requestor"
+      hideNric: true, // Disembunyikan secara lalai
+      viewMode: "cards" // "cards" | "table"
+    };
+
+    // Elemen DOM
+    const searchInput = document.getElementById("searchInput");
+    const deptFilter = document.getElementById("deptFilter");
+    const systemFilter = document.getElementById("systemFilter");
+    const roleFilter = document.getElementById("roleFilter");
+    const chipAll = document.getElementById("chipAll");
+    const chipRequestor = document.getElementById("chipRequestor");
+    const toggleNricBtn = document.getElementById("toggleNricBtn");
+    const nricStatusIndicator = document.getElementById("nricStatusIndicator");
+    const viewCardsBtn = document.getElementById("viewCardsBtn");
+    const viewTableBtn = document.getElementById("viewTableBtn");
+    const exportCsvBtn = document.getElementById("exportCsvBtn");
+    const resetBtn = document.getElementById("resetBtn");
+    const cardsContainer = document.getElementById("cardsContainer");
+    const tableContainer = document.getElementById("tableContainer");
+    const tableBody = document.getElementById("tableBody");
+    const emptyState = document.getElementById("emptyState");
+
+    const statVisibleRows = document.getElementById("statVisibleRows");
+    const statUniqueUsers = document.getElementById("statUniqueUsers");
+    const statRequestorRows = document.getElementById("statRequestorRows");
+    const statTotalRows = document.getElementById("statTotalRows");
+
+    function escapeHtml(value) {
+      return String(value ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function formatNric(nric) {
+      if (state.hideNric) {
+        return `<span class="nric-masked">Disembunyikan</span>`;
+      }
+      return escapeHtml(nric || "-");
+    }
+
+    function populateDropdowns() {
+      const depts = [...new Set(MATRIX_DATA.map(r => r.deptName).filter(Boolean))].sort();
+      const systems = [...new Set(MATRIX_DATA.map(r => r.systemName).filter(Boolean))].sort();
+      const roles = [...new Set(MATRIX_DATA.map(r => r.roleName).filter(Boolean))].sort();
+
+      deptFilter.innerHTML = `<option value="">Semua Jabatan</option>` +
+        depts.map(d => `<option value="${escapeHtml(d)}">${escapeHtml(d)}</option>`).join("");
+
+      systemFilter.innerHTML = `<option value="">Semua Sistem</option>` +
+        systems.map(s => `<option value="${escapeHtml(s)}">${escapeHtml(s)}</option>`).join("");
+
+      roleFilter.innerHTML = `<option value="">Semua Peranan</option>` +
+        roles.map(r => `<option value="${escapeHtml(r)}">${escapeHtml(r)}</option>`).join("");
+    }
+
+    function getFilteredData() {
+      const q = state.search.trim().toLowerCase();
+
+      return MATRIX_DATA.filter(row => {
+        if (state.quickFilter === "requestor" && String(row.roleName).trim().toLowerCase() !== "requestor") {
+          return false;
+        }
+        if (state.dept && row.deptName !== state.dept) {
+          return false;
+        }
+        if (state.system && row.systemName !== state.system) {
+          return false;
+        }
+        if (state.role && row.roleName !== state.role) {
+          return false;
+        }
+        if (q) {
+          const hay = [
+            row.fullName,
+            row.employeeId,
+            row.jobTitle,
+            row.deptName,
+            row.roleName,
+            row.systemName,
+            !state.hideNric ? row.nric : ""
+          ]
+            .join(" ")
+            .toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+    }
+
+    function updateStats(filtered) {
+      const uniqueStaff = new Set(
+        filtered.map(r => `${r.employeeId || ""}::${r.fullName || ""}`)
+      );
+      const requestorCount = filtered.filter(
+        r => String(r.roleName).trim().toLowerCase() === "requestor"
+      ).length;
+
+      statVisibleRows.textContent = filtered.length.toLocaleString();
+      statUniqueUsers.textContent = uniqueStaff.size.toLocaleString();
+      statRequestorRows.textContent = requestorCount.toLocaleString();
+      statTotalRows.textContent = MATRIX_DATA.length.toLocaleString();
+    }
+
+    function syncNricUi() {
+      if (state.hideNric) {
+        toggleNricBtn.textContent = "Paparkan NRIC";
+        toggleNricBtn.classList.remove("is-active");
+        nricStatusIndicator.textContent = "NRIC: Disembunyikan secara lalai";
+      } else {
+        toggleNricBtn.textContent = "Sembunyikan NRIC";
+        toggleNricBtn.classList.add("is-active");
+        nricStatusIndicator.textContent = "NRIC: Sedang dipaparkan";
+      }
+    }
+
+    function syncQuickChips() {
+      chipAll.classList.toggle("active", state.quickFilter === "all");
+      chipRequestor.classList.toggle("active", state.quickFilter === "requestor");
+    }
+
+    function syncViewMode() {
+      const isCards = state.viewMode === "cards";
+      viewCardsBtn.classList.toggle("is-active", isCards);
+      viewTableBtn.classList.toggle("is-active", !isCards);
+      cardsContainer.classList.toggle("hidden", !isCards);
+      tableContainer.classList.toggle("hidden", isCards);
+    }
+
+    function render() {
+      syncNricUi();
+      syncQuickChips();
+      syncViewMode();
+
+      const filtered = getFilteredData();
+      updateStats(filtered);
+
+      if (filtered.length === 0) {
+        cardsContainer.innerHTML = "";
+        tableBody.innerHTML = "";
+        cardsContainer.classList.add("hidden");
+        tableContainer.classList.add("hidden");
+        emptyState.classList.remove("hidden");
+        return;
+      }
+
+      emptyState.classList.add("hidden");
+
+      if (state.viewMode === "cards") {
+        cardsContainer.classList.remove("hidden");
+        cardsContainer.innerHTML = filtered.map(row => {
+          const isRequestor = String(row.roleName).trim().toLowerCase() === "requestor";
+          return `
+            <article class="record-card">
+              <div>
+                <h2 class="card-name">${escapeHtml(row.fullName)}</h2>
+                <div class="card-meta">${escapeHtml(row.jobTitle)} · ID: ${escapeHtml(row.employeeId)}</div>
+              </div>
+
+              <div class="detail-list">
+                <span class="detail-key">Jabatan:</span>
+                <span class="detail-val">${escapeHtml(row.deptName)}</span>
+
+                <span class="detail-key">NRIC:</span>
+                <span class="detail-val">${formatNric(row.nric)}</span>
+
+                <span class="detail-key">Sistem:</span>
+                <span class="detail-val">${escapeHtml(row.systemName)}</span>
+              </div>
+
+              <div>
+                <span class="role-badge ${isRequestor ? "requestor" : ""}">${escapeHtml(row.roleName)}</span>
+              </div>
+            </article>
+          `;
+        }).join("");
+      } else {
+        tableContainer.classList.remove("hidden");
+        tableBody.innerHTML = filtered.map((row, idx) => {
+          const isRequestor = String(row.roleName).trim().toLowerCase() === "requestor";
+          return `
+            <tr>
+              <td>${idx + 1}</td>
+              <td><strong>${escapeHtml(row.fullName)}</strong></td>
+              <td>${escapeHtml(row.employeeId)}</td>
+              <td>${escapeHtml(row.jobTitle)}</td>
+              <td>${escapeHtml(row.deptName)}</td>
+              <td>${formatNric(row.nric)}</td>
+              <td><span class="role-badge ${isRequestor ? "requestor" : ""}">${escapeHtml(row.roleName)}</span></td>
+              <td>${escapeHtml(row.systemName)}</td>
+            </tr>
+          `;
+        }).join("");
+      }
+    }
+
+    function exportFilteredCsv() {
+      const filtered = getFilteredData();
+      const headers = [
+        "Full Name",
+        "Employee ID",
+        "Job Title",
+        "Dept Name",
+        "NRIC",
+        "Role Name",
+        "System Name"
+      ];
+
+      const lines = [
+        headers.join(","),
+        ...filtered.map(r => {
+          const nricCell = state.hideNric ? "DISEMBUNYIKAN" : (r.nric || "");
+          return [
+            r.fullName,
+            r.employeeId,
+            r.jobTitle,
+            r.deptName,
+            nricCell,
+            r.roleName,
+            r.systemName
+          ]
+            .map(val => `"${String(val ?? "").replace(/"/g, '""')}"`)
+            .join(",");
+        })
+      ];
+
+      const blob = new Blob(["\uFEFF" + lines.join("\n")], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement("a");
+      link.href = url;
+      link.download = "dbkl-user-matrix-filtered.csv";
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      URL.revokeObjectURL(url);
+    }
+
+    // Event Listeners
+    searchInput.addEventListener("input", e => {
+      state.search = e.target.value;
+      render();
+    });
+
+    deptFilter.addEventListener("change", e => {
+      state.dept = e.target.value;
+      render();
+    });
+
+    systemFilter.addEventListener("change", e => {
+      state.system = e.target.value;
+      render();
+    });
+
+    roleFilter.addEventListener("change", e => {
+      state.role = e.target.value;
+      render();
+    });
+
+    chipAll.addEventListener("click", () => {
+      state.quickFilter = "all";
+      render();
+    });
+
+    chipRequestor.addEventListener("click", () => {
+      state.quickFilter = "requestor";
+      render();
+    });
+
+    toggleNricBtn.addEventListener("click", () => {
+      state.hideNric = !state.hideNric;
+      render();
+    });
+
+    viewCardsBtn.addEventListener("click", () => {
+      state.viewMode = "cards";
+      render();
+    });
+
+    viewTableBtn.addEventListener("click", () => {
+      state.viewMode = "table";
+      render();
+    });
+
+    exportCsvBtn.addEventListener("click", exportFilteredCsv);
+
+    resetBtn.addEventListener("click", () => {
+      state.search = "";
+      state.dept = "";
+      state.system = "";
+      state.role = "";
+      state.quickFilter = "all";
+      searchInput.value = "";
+      deptFilter.value = "";
+      systemFilter.value = "";
+      roleFilter.value = "";
+      render();
+    });
+
+    // Inisialisasi
+    populateDropdowns();
+    render();
+  </script>
+</body>
+</html>
