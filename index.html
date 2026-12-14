@@ -29,7 +29,7 @@
 
     body {
       margin: 0;
-      padding: 20px 16px 48px;
+      padding: 20px 16px 32px;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
       background-color: var(--rose-tint);
       color: var(--text-primary);
@@ -217,23 +217,6 @@
       gap: 8px;
     }
 
-    .btn-primary {
-      padding: 9px 15px;
-      font-size: 0.86rem;
-      font-weight: 600;
-      border-radius: var(--radius-btn);
-      border: 1.5px solid var(--rose-primary);
-      background: var(--rose-primary);
-      color: #FFFFFF;
-      cursor: pointer;
-      transition: background-color 0.2s ease, border-color 0.2s ease;
-    }
-
-    .btn-primary:hover {
-      background: var(--rose-primary-hover);
-      border-color: var(--rose-primary-hover);
-    }
-
     .btn-secondary {
       padding: 9px 14px;
       font-size: 0.86rem;
@@ -254,68 +237,6 @@
       background: var(--rose-soft-bg);
       border-color: var(--rose-primary);
       color: var(--rose-primary);
-    }
-
-    .privacy-note {
-      font-size: 0.8rem;
-      color: var(--text-secondary);
-    }
-
-    .cards-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(330px, 1fr));
-      gap: 14px;
-    }
-
-    .record-card {
-      background: var(--surface-card);
-      border: 1.5px solid var(--rose-border);
-      border-radius: var(--radius-card);
-      padding: 16px;
-      box-shadow: var(--shadow-card);
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 12px;
-    }
-
-    .card-name {
-      margin: 0;
-      font-size: 1rem;
-      font-weight: 700;
-      color: var(--text-primary);
-    }
-
-    .card-meta {
-      font-size: 0.83rem;
-      color: var(--text-secondary);
-      margin-top: 3px;
-    }
-
-    .detail-list {
-      display: grid;
-      grid-template-columns: auto 1fr;
-      gap: 5px 10px;
-      font-size: 0.85rem;
-      padding: 10px 0;
-      border-top: 1px solid var(--line-subtle);
-      border-bottom: 1px solid var(--line-subtle);
-    }
-
-    .detail-key {
-      font-weight: 600;
-      color: var(--text-secondary);
-    }
-
-    .detail-val {
-      color: var(--text-primary);
-      word-break: break-word;
-    }
-
-    .nric-masked {
-      color: var(--text-muted);
-      font-style: italic;
-      letter-spacing: 0.04em;
     }
 
     .role-badge {
@@ -376,6 +297,14 @@
       color: var(--text-secondary);
     }
 
+    .footer-copyright {
+      margin-top: 20px;
+      text-align: right;
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      letter-spacing: 0.01em;
+    }
+
     .hidden {
       display: none !important;
     }
@@ -389,7 +318,6 @@
           <h1 class="header-title">Sistem Carian DBKL — Tab Requester</h1>
           <p class="header-subtitle">Data penuh daripada helaian <strong>Requester</strong> (REQUESTOR - LATEST 26)</p>
         </div>
-        <span class="privacy-note" id="nricStatusIndicator">NRIC: Disembunyikan secara lalai</span>
       </div>
 
       <div class="stats-grid">
@@ -465,8 +393,6 @@
     </section>
 
     <main>
-      <div id="cardsContainer" class="cards-grid hidden"></div>
-
       <div id="tableContainer" class="table-wrapper">
         <table>
           <thead>
@@ -487,866 +413,108 @@
         Tiada rekod yang sepadan dengan carian atau penapis semasa.
       </div>
     </main>
+
+    <footer class="footer-copyright">create by JnolAi</footer>
   </div>
 
   <script>
     const MATRIX_DATA = [
-  {
-    "fullName": "NUR RAFIZAH BINTI MAD ZON",
-    "employeeId": "00007740",
-    "jobTitle": "PEM. TADBIR PEKERANIAN/OPERASI",
-    "deptName": "INSTITUT LTHN DBKL - IDB",
-    "nric": "780601055382",
-    "roleName": "Requestor",
-    "systemName": "DBKL Single-Sign-On System"
-  },
-  {
-    "fullName": "NUR HAYATI BINTI ISMAIL",
-    "employeeId": "00007710",
-    "jobTitle": "PENOLONG PEGAWAI TADBIR",
-    "deptName": "JBT KESIHATAN & ALAM SEKITAR",
-    "nric": "720204085268",
-    "roleName": "Requestor",
-    "systemName": "DBKL Single-Sign-On System"
-  },
-  {
-    "fullName": "NORZENITH DIABU BINTI SHAHBUDIN",
-    "employeeId": "00013371",
-    "jobTitle": "PEGAWAI TEKNOLOGI MAKLUMAT",
-    "deptName": "JABATAN KEWANGAN",
-    "nric": "810518105400",
-    "roleName": "Requestor",
-    "systemName": "DBKL Single-Sign-On System"
-  },
-  {
-    "fullName": "NOOR AMALIA BINTI MOHAMED ZAINAL ABIDIN",
-    "employeeId": "00012930",
-    "jobTitle": "PENOLONG PEGAWAI TADBIR",
-    "deptName": "PE PENGURUSAN",
-    "nric": "810901145800",
-    "roleName": "Requestor",
-    "systemName": "DBKL Single-Sign-On System"
-  },
-  {
-    "fullName": "HYZADIANA BINTI ARIF ARIFFIN",
-    "employeeId": "00011793",
-    "jobTitle": "PENOLONG AKAUNTAN",
-    "deptName": "JBT PERANCANGAN INFRASTRUKTUR",
-    "nric": "840208145420",
-    "roleName": "Requestor",
-    "systemName": "DBKL Single-Sign-On System"
-  },
-  {
-    "fullName": "NORASIKIN BINTI JAMALUDIN",
-    "employeeId": "00006497",
-    "jobTitle": "PENOLONG PEGAWAI TADBIR",
-    "deptName": "INSTITUT LTHN DBKL - IDB",
-    "nric": "720919085958",
-    "roleName": "Requestor",
-    "systemName": "DBKL Single-Sign-On System"
-  },
-  {
-    "fullName": "SYARIFAH RUQAYYAH HUZAIFAH BINTI SYED BADRUL HISHAM",
-    "employeeId": "00018226",
-    "jobTitle": "PENOLONG AKAUNTAN",
-    "deptName": "JBT AUDIT DALAM",
-    "nric": "900822035266",
-    "roleName": "Requestor",
-    "systemName": "DBKL Single-Sign-On System"
-  },
-  {
-    "fullName": "INTAN FARDHIHA BINTI NOOR HALIMI",
-    "employeeId": "00012778",
-    "jobTitle": "PENOLONG PEGAWAI TADBIR",
-    "deptName": "JBT INTEGRITI",
-    "nric": "820410065370",
-    "roleName": "Requestor",
-    "systemName": "DBKL Single-Sign-On System"
-  },
-  {
-    "fullName": "NOR AFZA BT. AHMAD @MD. LUDIN",
-    "employeeId": "00007346",
-    "jobTitle": "PENOLONG PEGAWAI TADBIR",
-    "deptName": "JBT KAWALAN BANGUNAN",
-    "nric": "710330025240",
-    "roleName": "Requestor",
-    "systemName": "DBKL Single-Sign-On System"
-  },
-  {
-    "fullName": "NOOR AZIZAH BINTI KAMARUZZAMAN",
-    "employeeId": "00007672",
-    "jobTitle": "PEN. PEG. TEKNOLOGI MAKLUMAT",
-    "deptName": "JBT PENGURUSAN SUMBER MANUSIA",
-    "nric": "740913105450",
-    "roleName": "Requestor",
-    "systemName": "DBKL Single-Sign-On System"
-  },
-  {
-    "fullName": "NUR SHAZREEN AZZA BINTI MUSTAFA",
-    "employeeId": "00019888",
-    "jobTitle": "PEMBANTU TADBIR (KEWANGAN)",
-    "deptName": "JBT PENGANGKUTAN BANDAR",
-    "nric": "880815145146",
-    "roleName": "Requestor",
-    "systemName": "DBKL Single-Sign-On System"
-  },
-  {
-    "fullName": "HASNIZA BINTI ZAKARIA",
-    "employeeId": "00012421",
-    "jobTitle": "PEM. TADBIR PEKERANIAN/OPERASI",
-    "deptName": "PEJ CAW BUKIT BINTANG",
-    "nric": "780811035064",
-    "roleName": "Requestor",
-    "systemName": "DBKL Single-Sign-On System"
-  },
-  {
-    "fullName": "NORHAYATI BINTI ZAINAL",
-    "employeeId": "00006127",
-    "jobTitle": "PEM. TADBIR PEKERANIAN/OPERASI",
-    "deptName": "JBT PENTADBIRAN",
-    "nric": "720517105100",
-    "roleName": "Requestor",
-    "systemName": "DBKL Single-Sign-On System"
-  },
-  {
-    "fullName": "NUR ATIQAH BINTI ZAKARIA",
-    "employeeId": "00014729",
-    "jobTitle": "PENOLONG AKAUNTAN",
-    "deptName": "JBT PENGUATKUASAAN",
-    "nric": "880716086558",
-    "roleName": "Requestor",
-    "systemName": "DBKL Single-Sign-On System"
-  },
-  {
-    "fullName": "SUGUNADEVI A/P V.SINNIAH",
-    "employeeId": "00010835",
-    "jobTitle": "PEN. PEG. TEKNOLOGI MAKLUMAT",
-    "deptName": "JABATAN KEWANGAN",
-    "nric": "830122145340",
-    "roleName": "Requestor",
-    "systemName": "DBKL Single-Sign-On System"
-  },
-  {
-    "fullName": "JULEANA BINTI ABDUL RAHMAN",
-    "employeeId": "00009458",
-    "jobTitle": "PENOLONG PEGAWAI TADBIR",
-    "deptName": "PEJ CAW CHERAS",
-    "nric": "780617146000",
-    "roleName": "Requestor",
-    "systemName": "DBKL Single-Sign-On System"
-  },
-  {
-    "fullName": "MOHD RAZUWAN BIN SABAN",
-    "employeeId": "00011598",
-    "jobTitle": "PEM. TADBIR PEKERANIAN/OPERASI",
-    "deptName": "PEJ CAW KEPONG",
-    "nric": "810715146527",
-    "roleName": "Requestor",
-    "systemName": "DBKL Single-Sign-On System"
-  },
-  {
-    "fullName": "SURIANA BINTI AHMAD",
-    "employeeId": "00011272",
-    "jobTitle": "PEM. TADBIR PEKERANIAN/OPERASI",
-    "deptName": "PEJ CAW TITIWANGSA",
-    "nric": "810513086044",
-    "roleName": "Requestor",
-    "systemName": "DBKL Single-Sign-On System"
-  },
-  {
-    "fullName": "SHAHRIN BIN PAMUCHI @ SULAIMAN",
-    "employeeId": "00010804",
-    "jobTitle": "PENOLONG PEGAWAI TADBIR",
-    "deptName": "PEJ CAW BANDAR TUN RAZAK",
-    "nric": "820729086691",
-    "roleName": "Requestor",
-    "systemName": "DBKL Single-Sign-On System"
-  },
-  {
-    "fullName": "NOR AZLIN BINTI ABD RASHID",
-    "employeeId": "00011168",
-    "jobTitle": "PENOLONG PEGAWAI TADBIR",
-    "deptName": "JBT PENGURUSAN MAKLUMAT",
-    "nric": "810728105142",
-    "roleName": "Requestor",
-    "systemName": "DBKL Single-Sign-On System"
-  },
-  {
-    "fullName": "ROZIELAWATIE BINTI RAHMAT",
-    "employeeId": "00007300",
-    "jobTitle": "PENOLONG PEGAWAI TADBIR",
-    "deptName": "JBT KEJ. AWAM & SALIRAN",
-    "nric": "740926085508",
-    "roleName": "Requestor",
-    "systemName": "DBKL Single-Sign-On System"
-  },
-  {
-    "fullName": "NIK MOHD FARID BIN NIK ABD RAHIM",
-    "employeeId": "00015905",
-    "jobTitle": "PENOLONG AKAUNTAN",
-    "deptName": "JBT PERANCANGAN BANDARAYA",
-    "nric": "870817295165",
-    "roleName": "Requestor",
-    "systemName": "DBKL Single-Sign-On System"
-  },
-  {
-    "fullName": "MOHD FAZDARUDDIN BIN MOHD BASRI",
-    "employeeId": "00011554",
-    "jobTitle": "PEM. TADBIR PEKERANIAN/OPERASI",
-    "deptName": "PEJ CAW LEMBAH PANTAI",
-    "nric": "781224085061",
-    "roleName": "Requestor",
-    "systemName": "DBKL Single-Sign-On System"
-  },
-  {
-    "fullName": "NUR AIN BINTI ADNAN",
-    "employeeId": "00010129",
-    "jobTitle": "PEM. TADBIR PEKERANIAN/OPERASI",
-    "deptName": "PE (PEMB. SOSIO-EKONOMI)",
-    "nric": "830617145334",
-    "roleName": "Requestor",
-    "systemName": "DBKL Single-Sign-On System"
-  },
-  {
-    "fullName": "NOR AZURA BINTI BAHARIM",
-    "employeeId": "00009440",
-    "jobTitle": "PENOLONG PEGAWAI TADBIR",
-    "deptName": "JBT PERANCANGAN KORPORAT",
-    "nric": "781230145534",
-    "roleName": "Requestor",
-    "systemName": "DBKL Single-Sign-On System"
-  },
-  {
-    "fullName": "NORZALIZA BINTI MOHAMED SHARI",
-    "employeeId": "00012226",
-    "jobTitle": "PEMBANTU TADBIR (KEWANGAN)",
-    "deptName": "JBT PENGURUSAN SUMBER MANUSIA",
-    "nric": "860628565008",
-    "roleName": "Requestor",
-    "systemName": "DBKL Single-Sign-On System"
-  },
-  {
-    "fullName": "FARILA BINTI MUSA",
-    "employeeId": "00014266",
-    "jobTitle": "PEMBANTU TADBIR (KEWANGAN)",
-    "deptName": "JBT KAWALAN BANGUNAN",
-    "nric": "860429565056",
-    "roleName": "Requestor",
-    "systemName": "DBKL Single-Sign-On System"
-  },
-  {
-    "fullName": "MUHAMMAD FAIZUDDIN BIN MD NOR",
-    "employeeId": "00020970",
-    "jobTitle": "JURUTERA (AWAM)",
-    "deptName": "JBT PLAKSANAAN PROJ & PEN. BGN",
-    "nric": "930504115567",
-    "roleName": "Requestor",
-    "systemName": "DBKL Single-Sign-On System"
-  },
-  {
-    "fullName": "MOHD HAZILAN BIN ZAMMERI",
-    "employeeId": "00015811",
-    "jobTitle": "PEM. TADBIR PEKERANIAN/OPERASI",
-    "deptName": "PEJ CAW SEGAMBUT",
-    "nric": "890530035479",
-    "roleName": "Requestor",
-    "systemName": "DBKL Single-Sign-On System"
-  },
-  {
-    "fullName": "MOHD ZAHURIN BIN MUSTAPA",
-    "employeeId": "00006785",
-    "jobTitle": "PEM. TADBIR PEKERANIAN/OPERASI",
-    "deptName": "PEJ CAW BATU",
-    "nric": "731031085887",
-    "roleName": "Requestor",
-    "systemName": "DBKL Single-Sign-On System"
-  },
-  {
-    "fullName": "MOHD YUSKHALILIE BIN YUNUS",
-    "employeeId": "00009933",
-    "jobTitle": "PENOLONG PEGAWAI TADBIR",
-    "deptName": "JBT PENGURUSAN MAKLUMAT",
-    "nric": "840218145379",
-    "roleName": "Requestor",
-    "systemName": "DBKL Single-Sign-On System"
-  },
-  {
-    "fullName": "SITI NORBAINUN BINTI MOHAMAD RODZI",
-    "employeeId": "00017288",
-    "jobTitle": "PENOLONG PEGAWAI TADBIR",
-    "deptName": "JBT PRANCANGAN EKO & PBANGUNAN",
-    "nric": "900918146438",
-    "roleName": "Requestor",
-    "systemName": "DBKL Single-Sign-On System"
-  },
-  {
-    "fullName": "MOHAMAD KHUZAIRI BIN MOHD YUSRI",
-    "employeeId": "00019954",
-    "jobTitle": "PENOLONG PEGAWAI TADBIR",
-    "deptName": "JBT PENGUATKUASAAN",
-    "nric": "950427075095",
-    "roleName": "Requestor",
-    "systemName": "DBKL Single-Sign-On System"
-  },
-  {
-    "fullName": "MOHD MUBASHSYIR BIN ZULKIFLI MARTIN",
-    "employeeId": "00019397",
-    "jobTitle": "JURUTERA (MEKANIKAL)",
-    "deptName": "JBT KEJ. MEKANIKAL & ELEKTRIKL",
-    "nric": "890318146227",
-    "roleName": "Requestor",
-    "systemName": "DBKL Single-Sign-On System"
-  },
-  {
-    "fullName": "ZATIL BAYANI ADNI ALYANI BT MOHAMED SAMSUDIN",
-    "employeeId": "00014256",
-    "jobTitle": "PEMBANTU TADBIR (KEWANGAN)",
-    "deptName": "JBT AUDIT DALAM",
-    "nric": "860804295028",
-    "roleName": "Requestor",
-    "systemName": "DBKL Single-Sign-On System"
-  },
-  {
-    "fullName": "MOHD ASRI BIN MOHD SHARIF",
-    "employeeId": "00006611",
-    "jobTitle": "PEMBANTU TADBIR (KEWANGAN)",
-    "deptName": "PEJ CAW CHERAS",
-    "nric": "730201085851",
-    "roleName": "Requestor",
-    "systemName": "DBKL Single-Sign-On System"
-  },
-  {
-    "fullName": "NORSHUHADA BINTI JAAFAR",
-    "employeeId": "00013525",
-    "jobTitle": "PEM. TADBIR PEKERANIAN/OPERASI",
-    "deptName": "PEJ CAW SEPUTEH",
-    "nric": "870127146146",
-    "roleName": "Requestor",
-    "systemName": "DBKL Single-Sign-On System"
-  },
-  {
-    "fullName": "SALMIWATI BINTI HALIMI",
-    "employeeId": "00008768",
-    "jobTitle": "PEMBANTU TADBIR (KEWANGAN)",
-    "deptName": "PEJ CAW BUKIT BINTANG",
-    "nric": "751110145858",
-    "roleName": "Requestor",
-    "systemName": "DBKL Single-Sign-On System"
-  },
-  {
-    "fullName": "SHAZWAN BIN SHAFIEE",
-    "employeeId": "00019298",
-    "jobTitle": "PENOLONG PEGAWAI TADBIR",
-    "deptName": "JBT PENGUATKUASAAN",
-    "nric": "931231105025",
-    "roleName": "Requestor",
-    "systemName": "DBKL Single-Sign-On System"
-  },
-  {
-    "fullName": "AMEER BIN MAMAT",
-    "employeeId": "00008248",
-    "jobTitle": "PENOLONG PEGAWAI TADBIR",
-    "deptName": "PEJ CAW TITIWANGSA",
-    "nric": "730117045419",
-    "roleName": "Requestor",
-    "systemName": "DBKL Single-Sign-On System"
-  },
-  {
-    "fullName": "MUHAMMAD SYAZWI BIN KHUSAIRI",
-    "employeeId": "00020949",
-    "jobTitle": "JURUTERA (AWAM)",
-    "deptName": "JBT PLAKSANAAN PROJ & PEN. BGN",
-    "nric": "960310025755",
-    "roleName": "Requestor",
-    "systemName": "DBKL Single-Sign-On System"
-  },
-  {
-    "fullName": "NUR NADHIRAH BINTI AHMAD",
-    "employeeId": "00019303",
-    "jobTitle": "PEGAWAI TADBIR",
-    "deptName": "PE PENGURUSAN",
-    "nric": "920704145614",
-    "roleName": "Requestor",
-    "systemName": "DBKL Single-Sign-On System"
-  },
-  {
-    "fullName": "MUHAMMAD ZULFADLI BIN ZUHERMAN",
-    "employeeId": "00013620",
-    "jobTitle": "JURUTERA (ELEKTRIK)",
-    "deptName": "JBT KEJ. MEKANIKAL & ELEKTRIKL",
-    "nric": "821003145423",
-    "roleName": "Requestor",
-    "systemName": "DBKL Single-Sign-On System"
-  },
-  {
-    "fullName": "NARULHAZITA BINTI MOHD TAJUDDIN",
-    "employeeId": "00013550",
-    "jobTitle": "PEM. TADBIR PEKERANIAN/OPERASI",
-    "deptName": "PE (PERANCANGAN)",
-    "nric": "850502086416",
-    "roleName": "Requestor",
-    "systemName": "DBKL Single-Sign-On System"
-  },
-  {
-    "fullName": "IZZATUL AINI BINTI IBRAHIM",
-    "employeeId": "00015314",
-    "jobTitle": "PEGAWAI TADBIR",
-    "deptName": "JBT PERANCANGAN KORPORAT",
-    "nric": "850801145068",
-    "roleName": "Requestor",
-    "systemName": "DBKL Single-Sign-On System"
-  },
-  {
-    "fullName": "ROSMAN BIN ROSLI",
-    "employeeId": "00019214",
-    "jobTitle": "AKAUNTAN",
-    "deptName": "JABATAN KEWANGAN",
-    "nric": "910622085989",
-    "roleName": "Requestor",
-    "systemName": "DBKL Single-Sign-On System"
-  },
-  {
-    "fullName": "SITI NUR AQILAH BINTI MIHAD",
-    "employeeId": "00016606",
-    "jobTitle": "AKAUNTAN",
-    "deptName": "JBT PBGN KOM & KSJHTRAAN BDR",
-    "nric": "890327145998",
-    "roleName": "Requestor",
-    "systemName": "DBKL Single-Sign-On System"
-  },
-  {
-    "fullName": "HARITH HAZIQ BIN HASAN",
-    "employeeId": "00020473",
-    "jobTitle": "PENOLONG JURUUKUR BAHAN",
-    "deptName": "JBT UKUR BAHAN",
-    "nric": "940723065335",
-    "roleName": "Requestor",
-    "systemName": "DBKL Single-Sign-On System"
-  },
-  {
-    "fullName": "NORHAYATI BINTI MOHD ROSLY",
-    "employeeId": "00009887",
-    "jobTitle": "PEM. TADBIR PEKERANIAN/OPERASI",
-    "deptName": "PE (PENGURUSAN PROJEK)",
-    "nric": "810615105226",
-    "roleName": "Requestor",
-    "systemName": "DBKL Single-Sign-On System"
-  },
-  {
-    "fullName": "NOR SHALINA BINTI ABU BAKAR",
-    "employeeId": "00013653",
-    "jobTitle": "PEMBANTU TADBIR (KEWANGAN)",
-    "deptName": "PEJ CAW SETIAWANGSA",
-    "nric": "870902565748",
-    "roleName": "Requestor",
-    "systemName": "DBKL Single-Sign-On System"
-  },
-  {
-    "fullName": "NOR SHAZANA AZURA BINTI MOHAMED NOR",
-    "employeeId": "00011521",
-    "jobTitle": "PEMBANTU TADBIR (KEWANGAN)",
-    "deptName": "JBT PERANCANGAN BANDARAYA",
-    "nric": "830531145106",
-    "roleName": "Requestor",
-    "systemName": "DBKL Single-Sign-On System"
-  },
-  {
-    "fullName": "NOOR ADHLINA BINTI MOHD NOH @ RAHIM",
-    "employeeId": "00012556",
-    "jobTitle": "PEMBANTU TADBIR (KEWANGAN)",
-    "deptName": "JABATAN KEWANGAN",
-    "nric": "850827045030",
-    "roleName": "Requestor",
-    "systemName": "DBKL Single-Sign-On System"
-  },
-  {
-    "fullName": "NOORDIANA BINTI JAMIL",
-    "employeeId": "00018807",
-    "jobTitle": "PEMBANTU TADBIR (KEWANGAN)",
-    "deptName": "JBT PENGURUSAN SUMBER MANUSIA",
-    "nric": "810811145970",
-    "roleName": "Requestor",
-    "systemName": "DBKL Single-Sign-On System"
-  },
-  {
-    "fullName": "NOOR ZEEHA BT ZAKARIA",
-    "employeeId": "00014251",
-    "jobTitle": "PEMBANTU TADBIR (KEWANGAN)",
-    "deptName": "JBT PENTADBIRAN",
-    "nric": "880101025054",
-    "roleName": "Requestor",
-    "systemName": "DBKL Single-Sign-On System"
-  },
-  {
-    "fullName": "SUSMIYATI BINTI MASHUR",
-    "employeeId": "00014614",
-    "jobTitle": "PENOLONG PEGAWAI TADBIR",
-    "deptName": "JBT PENTADBIRAN",
-    "nric": "850612145990",
-    "roleName": "Requestor",
-    "systemName": "DBKL Single-Sign-On System"
-  },
-  {
-    "fullName": "ZAINOL RASHID BIN RAZALI",
-    "employeeId": "00013813",
-    "jobTitle": "PEN. PEG. TEKNOLOGI MAKLUMAT",
-    "deptName": "JABATAN KEWANGAN",
-    "nric": "810107145635",
-    "roleName": "Requestor",
-    "systemName": "DBKL Single-Sign-On System"
-  },
-  {
-    "fullName": "YUSHALIYANA BINTI MOHD YUSUP",
-    "employeeId": "00013125",
-    "jobTitle": "PENOLONG PEGAWAI TADBIR",
-    "deptName": "PEJABAT DATUK BANDAR",
-    "nric": "841102145144",
-    "roleName": "Requestor",
-    "systemName": "DBKL Single-Sign-On System"
-  },
-  {
-    "fullName": "NUR SHAHRIZAN BINTI ABDUL JALAL",
-    "employeeId": "00010555",
-    "jobTitle": "PEGAWAI TEKNOLOGI MAKLUMAT",
-    "deptName": "JBT PENILAIAN & PNGURUSN HARTA",
-    "nric": "800214145762",
-    "roleName": "Requestor",
-    "systemName": "DBKL Single-Sign-On System"
-  },
-  {
-    "fullName": "NUR FATEHA BINTI ABD KADIR",
-    "employeeId": "00019417",
-    "jobTitle": "PENOLONG AKAUNTAN",
-    "deptName": "JBT KEJ. MEKANIKAL & ELEKTRIKL",
-    "nric": "930116146206",
-    "roleName": "Requestor",
-    "systemName": "DBKL Single-Sign-On System"
-  },
-  {
-    "fullName": "NURAMYLIA BINTI RAMLY",
-    "employeeId": "00013608",
-    "jobTitle": "PEM. TADBIR PEKERANIAN/OPERASI",
-    "deptName": "JBT PLESENAN & PEMBGNAN PERNIA",
-    "nric": "880718145224",
-    "roleName": "Requestor",
-    "systemName": "DBKL Single-Sign-On System"
-  },
-  {
-    "fullName": "ZUL HAZIQ BIN ROSLAN",
-    "employeeId": "00015889",
-    "jobTitle": "PEMBANTU TADBIR (KEWANGAN)",
-    "deptName": "JABATAN KEWANGAN",
-    "nric": "910519105443",
-    "roleName": "Requestor",
-    "systemName": "DBKL Single-Sign-On System"
-  },
-  {
-    "fullName": "DZARIFAH BINTI HARON",
-    "employeeId": "00012365",
-    "jobTitle": "PENOLONG PEGAWAI TADBIR",
-    "deptName": "PEJ CAW SETIAWANGSA",
-    "nric": "770513036772",
-    "roleName": "Requestor",
-    "systemName": "DBKL Single-Sign-On System"
-  },
-  {
-    "fullName": "SHAREEN BINTI OMAR",
-    "employeeId": "00011192",
-    "jobTitle": "PENOLONG AKAUNTAN",
-    "deptName": "JABATAN KEWANGAN",
-    "nric": "790213105260",
-    "roleName": "Requestor",
-    "systemName": "DBKL Single-Sign-On System"
-  },
-  {
-    "fullName": "MOHD ALIF BIN MOHD ANUAR",
-    "employeeId": "00015421",
-    "jobTitle": "PEGAWAI TADBIR",
-    "deptName": "JBT PENTADBIRAN",
-    "nric": "880102145293",
-    "roleName": "Requestor",
-    "systemName": "DBKL Single-Sign-On System"
-  },
-  {
-    "fullName": "NAJIHA BINTI AHMAD AHPUAT",
-    "employeeId": "00019194",
-    "jobTitle": "AKAUNTAN",
-    "deptName": "JABATAN KEWANGAN",
-    "nric": "910620085686",
-    "roleName": "Requestor",
-    "systemName": "DBKL Single-Sign-On System"
-  },
-  {
-    "fullName": "NORAISAH BINTI SAHIBULLAH",
-    "employeeId": "00009928",
-    "jobTitle": "PEMBANTU TADBIR (KEWANGAN)",
-    "deptName": "PEJABAT DATUK BANDAR",
-    "nric": "820925145388",
-    "roleName": "Requestor",
-    "systemName": "DBKL Single-Sign-On System"
-  },
-  {
-    "fullName": "HAMISAH BINTI HAMID",
-    "employeeId": "00012405",
-    "jobTitle": "PENOLONG PEGAWAI TADBIR",
-    "deptName": "JBT PERANCANGAN INFRASTRUKTUR",
-    "nric": "790426055324",
-    "roleName": "Requestor",
-    "systemName": "DBKL Single-Sign-On System"
-  },
-  {
-    "fullName": "ZALINA BINTI AHMAD HAMIDEE",
-    "employeeId": "00012110",
-    "jobTitle": "PEGAWAI TADBIR",
-    "deptName": "JBT INTEGRITI",
-    "nric": "770612055872",
-    "roleName": "Requestor",
-    "systemName": "DBKL Single-Sign-On System"
-  },
-  {
-    "fullName": "MOHD. ARIEF BIN KAMARUDIN",
-    "employeeId": "00008189",
-    "jobTitle": "PEGAWAI UNDANG-UNDANG",
-    "deptName": "JBT UNDANG-UNDANG & PENDAKWAAN",
-    "nric": "740327145353",
-    "roleName": "Requestor",
-    "systemName": "DBKL Single-Sign-On System"
-  },
-  {
-    "fullName": "SURIAH BINTI ROSELIN",
-    "employeeId": "00012449",
-    "jobTitle": "PENOLONG AKAUNTAN",
-    "deptName": "PEJ CAW KEPONG",
-    "nric": "840426105216",
-    "roleName": "Requestor",
-    "systemName": "DBKL Single-Sign-On System"
-  },
-  {
-    "fullName": "MALISA BINTI MAZLAN",
-    "employeeId": "00012367",
-    "jobTitle": "PEGAWAI TEKNOLOGI MAKLUMAT",
-    "deptName": "JBT PBGN KOM & KSJHTRAAN BDR",
-    "nric": "820218085304",
-    "roleName": "Requestor",
-    "systemName": "DBKL Single-Sign-On System"
-  },
-  {
-    "fullName": "SHAMSIAH BINTI ABDUL KARIM",
-    "employeeId": "00007102",
-    "jobTitle": "PEM. TADBIR PEKERANIAN/OPERASI",
-    "deptName": "PE (PEMB. SOSIO-EKONOMI)",
-    "nric": "680929085288",
-    "roleName": "Requestor",
-    "systemName": "DBKL Single-Sign-On System"
-  },
-  {
-    "fullName": "ssosuperadmin1",
-    "employeeId": "SOA000",
-    "jobTitle": "-",
-    "deptName": "DCS SUPPORT GROUP",
-    "nric": "ssosuperadmin1",
-    "roleName": "Requestor",
-    "systemName": "DBKL Single-Sign-On System"
-  },
-  {
-    "fullName": "ZURAINI BINTI MOHD ALI",
-    "employeeId": "00007744",
-    "jobTitle": "PEM. TADBIR PEKERANIAN/OPERASI",
-    "deptName": "PE (PERANCANGAN)",
-    "nric": "770305086556",
-    "roleName": "Requestor",
-    "systemName": "DBKL Single-Sign-On System"
-  },
-  {
-    "fullName": "MIMI ARYANI BINTI MUSTAPHA",
-    "employeeId": "00007212",
-    "jobTitle": "PEGAWAI UNDANG-UNDANG",
-    "deptName": "JBT UNDANG-UNDANG & PENDAKWAAN",
-    "nric": "710418115056",
-    "roleName": "Requestor",
-    "systemName": "DBKL Single-Sign-On System"
-  },
-  {
-    "fullName": "NORHAZIQAH BINTI MOHD SANI",
-    "employeeId": "00021799",
-    "jobTitle": "PEM TADBIR (PKERANIAN/OPERASI)",
-    "deptName": "JBT PLESENAN & PEMBGNAN PERNIA",
-    "nric": "000816140226",
-    "roleName": "Requestor",
-    "systemName": "DBKL Single-Sign-On System"
-  },
-  {
-    "fullName": "ATHIRAH BINTI ABDUL RAHIM",
-    "employeeId": "00018647",
-    "jobTitle": "PEN. PEG. TEKNOLOGI MAKLUMAT",
-    "deptName": "JBT PENGURUSAN SUMBER MANUSIA",
-    "nric": "881110565970",
-    "roleName": "Requestor",
-    "systemName": "DBKL Single-Sign-On System"
-  },
-  {
-    "fullName": "SHAZILLA BINTI MD HASSAN",
-    "employeeId": "00014648",
-    "jobTitle": "PENOLONG AKAUNTAN",
-    "deptName": "JBT KBDYAN KSNIAN PLNCNG & SKN",
-    "nric": "810822045000",
-    "roleName": "Requestor",
-    "systemName": "DBKL Single-Sign-On System"
-  },
-  {
-    "fullName": "NURUL LIYANA BINTI RAZALI",
-    "employeeId": "00015951",
-    "jobTitle": "PEGAWAI TADBIR",
-    "deptName": "JBT PRANCANGAN EKO & PBANGUNAN",
-    "nric": "900210145480",
-    "roleName": "Requestor",
-    "systemName": "DBKL Single-Sign-On System"
-  },
-  {
-    "fullName": "NURUL HUDAYU BINTI MOHD YUSOF",
-    "employeeId": "00014016",
-    "jobTitle": "PENOLONG AKAUNTAN",
-    "deptName": "JBT PEMB LANDSKAP & REKREASI",
-    "nric": "861103565106",
-    "roleName": "Requestor",
-    "systemName": "DBKL Single-Sign-On System"
-  },
-  {
-    "fullName": "SUHAIRIAH BINTI MAHMUD",
-    "employeeId": "00012019",
-    "jobTitle": "PENOLONG PEGAWAI TADBIR",
-    "deptName": "JBT PBGN KOM & KSJHTRAAN BDR",
-    "nric": "780214016666",
-    "roleName": "Requestor",
-    "systemName": "DBKL Single-Sign-On System"
-  },
-  {
-    "fullName": "NORITA BINTI MOHD SAID",
-    "employeeId": "00011244",
-    "jobTitle": "PENOLONG AKAUNTAN",
-    "deptName": "JBT KEJ. AWAM & SALIRAN",
-    "nric": "801002145386",
-    "roleName": "Requestor",
-    "systemName": "DBKL Single-Sign-On System"
-  },
-  {
-    "fullName": "NORHASLINA BINTI JAMALUDIN",
-    "employeeId": "00010805",
-    "jobTitle": "PENOLONG PEGAWAI TADBIR",
-    "deptName": "PEJ CAW WANGSA MAJU",
-    "nric": "761114085310",
-    "roleName": "Requestor",
-    "systemName": "DBKL Single-Sign-On System"
-  },
-  {
-    "fullName": "MOHD ALFINAS BIN MOHD KARIM",
-    "employeeId": "00012035",
-    "jobTitle": "PENOLONG PEGAWAI TADBIR",
-    "deptName": "JBT PEMB LANDSKAP & REKREASI",
-    "nric": "831108085403",
-    "roleName": "Requestor",
-    "systemName": "DBKL Single-Sign-On System"
-  },
-  {
-    "fullName": "JULIE BINTI SAHRANI",
-    "employeeId": "00007682",
-    "jobTitle": "PENOLONG PEGAWAI TADBIR",
-    "deptName": "PEJ CAW BATU",
-    "nric": "751229015006",
-    "roleName": "Requestor",
-    "systemName": "DBKL Single-Sign-On System"
-  },
-  {
-    "fullName": "NORHASLIENA BINTI NORDIN",
-    "employeeId": "00020741",
-    "jobTitle": "PEMBANTU TADBIR (KEWANGAN)",
-    "deptName": "PE (PENGURUSAN PROJEK)",
-    "nric": "950923146390",
-    "roleName": "Requestor",
-    "systemName": "DBKL Single-Sign-On System"
-  },
-  {
-    "fullName": "Mohd Hafifi Hafidz",
-    "employeeId": "SOA000",
-    "jobTitle": "-",
-    "deptName": "DCS SUPPORT GROUP",
-    "nric": "850908026149",
-    "roleName": "Requestor",
-    "systemName": "DBKL Single-Sign-On System"
-  },
-  {
-    "fullName": "NOR HAFIZAL BIN MISTAR",
-    "employeeId": "00011221",
-    "jobTitle": "PEM. TADBIR PEKERANIAN/OPERASI",
-    "deptName": "PEJ CAW WANGSA MAJU",
-    "nric": "830625105455",
-    "roleName": "Requestor",
-    "systemName": "DBKL Single-Sign-On System"
-  },
-  {
-    "fullName": "MOHAMAD HANIF BIN AMIRUDDIN",
-    "employeeId": "00008760",
-    "jobTitle": "PEM. TADBIR PEKERANIAN/OPERASI",
-    "deptName": "PEJ CAW BANDAR TUN RAZAK",
-    "nric": "811121105917",
-    "roleName": "Requestor",
-    "systemName": "DBKL Single-Sign-On System"
-  },
-  {
-    "fullName": "MAPUZAH BINTI MAZLAN",
-    "employeeId": "00009271",
-    "jobTitle": "PEMBANTU TADBIR (KEWANGAN)",
-    "deptName": "JBT PERANCANGAN KORPORAT",
-    "nric": "820221145128",
-    "roleName": "Requestor",
-    "systemName": "DBKL Single-Sign-On System"
-  },
-  {
-    "fullName": "MOHD RAZES BIN TARIMIN",
-    "employeeId": "00010870",
-    "jobTitle": "PENOLONG AKAUNTAN",
-    "deptName": "JABATAN KEWANGAN",
-    "nric": "800424016483",
-    "roleName": "Requestor",
-    "systemName": "DBKL Single-Sign-On System"
-  },
-  {
-    "fullName": "NUR AFIZAH BINTI AZMI",
-    "employeeId": "00018229",
-    "jobTitle": "PEM. TADBIR PEKERANIAN/OPERASI",
-    "deptName": "JBT PENILAIAN & PNGURUSN HARTA",
-    "nric": "870910045224",
-    "roleName": "Requestor",
-    "systemName": "DBKL Single-Sign-On System"
-  },
-  {
-    "fullName": "NORHASLINDA BT HAMIDUN",
-    "employeeId": "00012954",
-    "jobTitle": "PEN. PEG. TEKNOLOGI MAKLUMAT",
-    "deptName": "JABATAN KEWANGAN",
-    "nric": "861007436208",
-    "roleName": "Requestor",
-    "systemName": "DBKL Single-Sign-On System"
-  },
-  {
-    "fullName": "FAIZATUL ANIS BINTI MOHD SAID",
-    "employeeId": "00013048",
-    "jobTitle": "PENOLONG PEGAWAI TADBIR",
-    "deptName": "JBT PENGURUSAN SUMBER MANUSIA",
-    "nric": "860525386306",
-    "roleName": "Requestor",
-    "systemName": "DBKL Single-Sign-On System"
-  },
-  {
-    "fullName": "NORAIDA BINTI MAHADI",
-    "employeeId": "00012666",
-    "jobTitle": "PENOLONG PEGAWAI TADBIR",
-    "deptName": "PEJ CAW SEGAMBUT",
-    "nric": "810223055362",
-    "roleName": "Requestor",
-    "systemName": "DBKL Single-Sign-On System"
-  }
-];
+      { "fullName": "NUR RAFIZAH BINTI MAD ZON", "employeeId": "00007740", "jobTitle": "PEM. TADBIR PEKERANIAN/OPERASI", "deptName": "INSTITUT LTHN DBKL - IDB", "nric": "780601055382", "roleName": "Requestor", "systemName": "DBKL Single-Sign-On System" },
+      { "fullName": "NUR HAYATI BINTI ISMAIL", "employeeId": "00007710", "jobTitle": "PENOLONG PEGAWAI TADBIR", "deptName": "JBT KESIHATAN & ALAM SEKITAR", "nric": "720204085268", "roleName": "Requestor", "systemName": "DBKL Single-Sign-On System" },
+      { "fullName": "NORZENITH DIABU BINTI SHAHBUDIN", "employeeId": "00013371", "jobTitle": "PEGAWAI TEKNOLOGI MAKLUMAT", "deptName": "JABATAN KEWANGAN", "nric": "810518105400", "roleName": "Requestor", "systemName": "DBKL Single-Sign-On System" },
+      { "fullName": "NOOR AMALIA BINTI MOHAMED ZAINAL ABIDIN", "employeeId": "00012930", "jobTitle": "PENOLONG PEGAWAI TADBIR", "deptName": "PE PENGURUSAN", "nric": "810901145800", "roleName": "Requestor", "systemName": "DBKL Single-Sign-On System" },
+      { "fullName": "HYZADIANA BINTI ARIF ARIFFIN", "employeeId": "00011793", "jobTitle": "PENOLONG AKAUNTAN", "deptName": "JBT PERANCANGAN INFRASTRUKTUR", "nric": "840208145420", "roleName": "Requestor", "systemName": "DBKL Single-Sign-On System" },
+      { "fullName": "NORASIKIN BINTI JAMALUDIN", "employeeId": "00006497", "jobTitle": "PENOLONG PEGAWAI TADBIR", "deptName": "INSTITUT LTHN DBKL - IDB", "nric": "720919085958", "roleName": "Requestor", "systemName": "DBKL Single-Sign-On System" },
+      { "fullName": "SYARIFAH RUQAYYAH HUZAIFAH BINTI SYED BADRUL HISHAM", "employeeId": "00018226", "jobTitle": "PENOLONG AKAUNTAN", "deptName": "JBT AUDIT DALAM", "nric": "900822035266", "roleName": "Requestor", "systemName": "DBKL Single-Sign-On System" },
+      { "fullName": "INTAN FARDHIHA BINTI NOOR HALIMI", "employeeId": "00012778", "jobTitle": "PENOLONG PEGAWAI TADBIR", "deptName": "JBT INTEGRITI", "nric": "820410065370", "roleName": "Requestor", "systemName": "DBKL Single-Sign-On System" },
+      { "fullName": "NOR AFZA BT. AHMAD @MD. LUDIN", "employeeId": "00007346", "jobTitle": "PENOLONG PEGAWAI TADBIR", "deptName": "JBT KAWALAN BANGUNAN", "nric": "710330025240", "roleName": "Requestor", "systemName": "DBKL Single-Sign-On System" },
+      { "fullName": "NOOR AZIZAH BINTI KAMARUZZAMAN", "employeeId": "00007672", "jobTitle": "PEN. PEG. TEKNOLOGI MAKLUMAT", "deptName": "JBT PENGURUSAN SUMBER MANUSIA", "nric": "740913105450", "roleName": "Requestor", "systemName": "DBKL Single-Sign-On System" },
+      { "fullName": "NUR SHAZREEN AZZA BINTI MUSTAFA", "employeeId": "00019888", "jobTitle": "PEMBANTU TADBIR (KEWANGAN)", "deptName": "JBT PENGANGKUTAN BANDAR", "nric": "880815145146", "roleName": "Requestor", "systemName": "DBKL Single-Sign-On System" },
+      { "fullName": "HASNIZA BINTI ZAKARIA", "employeeId": "00012421", "jobTitle": "PEM. TADBIR PEKERANIAN/OPERASI", "deptName": "PEJ CAW BUKIT BINTANG", "nric": "780811035064", "roleName": "Requestor", "systemName": "DBKL Single-Sign-On System" },
+      { "fullName": "NORHAYATI BINTI ZAINAL", "employeeId": "00006127", "jobTitle": "PEM. TADBIR PEKERANIAN/OPERASI", "deptName": "JBT PENTADBIRAN", "nric": "720517105100", "roleName": "Requestor", "systemName": "DBKL Single-Sign-On System" },
+      { "fullName": "NUR ATIQAH BINTI ZAKARIA", "employeeId": "00014729", "jobTitle": "PENOLONG AKAUNTAN", "deptName": "JBT PENGUATKUASAAN", "nric": "880716086558", "roleName": "Requestor", "systemName": "DBKL Single-Sign-On System" },
+      { "fullName": "SUGUNADEVI A/P V.SINNIAH", "employeeId": "00010835", "jobTitle": "PEN. PEG. TEKNOLOGI MAKLUMAT", "deptName": "JABATAN KEWANGAN", "nric": "830122145340", "roleName": "Requestor", "systemName": "DBKL Single-Sign-On System" },
+      { "fullName": "JULEANA BINTI ABDUL RAHMAN", "employeeId": "00009458", "jobTitle": "PENOLONG PEGAWAI TADBIR", "deptName": "PEJ CAW CHERAS", "nric": "780617146000", "roleName": "Requestor", "systemName": "DBKL Single-Sign-On System" },
+      { "fullName": "MOHD RAZUWAN BIN SABAN", "employeeId": "00011598", "jobTitle": "PEM. TADBIR PEKERANIAN/OPERASI", "deptName": "PEJ CAW KEPONG", "nric": "810715146527", "roleName": "Requestor", "systemName": "DBKL Single-Sign-On System" },
+      { "fullName": "SURIANA BINTI AHMAD", "employeeId": "00011272", "jobTitle": "PEM. TADBIR PEKERANIAN/OPERASI", "deptName": "PEJ CAW TITIWANGSA", "nric": "810513086044", "roleName": "Requestor", "systemName": "DBKL Single-Sign-On System" },
+      { "fullName": "SHAHRIN BIN PAMUCHI @ SULAIMAN", "employeeId": "00010804", "jobTitle": "PENOLONG PEGAWAI TADBIR", "deptName": "PEJ CAW BANDAR TUN RAZAK", "nric": "820729086691", "roleName": "Requestor", "systemName": "DBKL Single-Sign-On System" },
+      { "fullName": "NOR AZLIN BINTI ABD RASHID", "employeeId": "00011168", "jobTitle": "PENOLONG PEGAWAI TADBIR", "deptName": "JBT PENGURUSAN MAKLUMAT", "nric": "810728105142", "roleName": "Requestor", "systemName": "DBKL Single-Sign-On System" },
+      { "fullName": "ROZIELAWATIE BINTI RAHMAT", "employeeId": "00007300", "jobTitle": "PENOLONG PEGAWAI TADBIR", "deptName": "JBT KEJ. AWAM & SALIRAN", "nric": "740926085508", "roleName": "Requestor", "systemName": "DBKL Single-Sign-On System" },
+      { "fullName": "NIK MOHD FARID BIN NIK ABD RAHIM", "employeeId": "00015905", "jobTitle": "PENOLONG AKAUNTAN", "deptName": "JBT PERANCANGAN BANDARAYA", "nric": "870817295165", "roleName": "Requestor", "systemName": "DBKL Single-Sign-On System" },
+      { "fullName": "MOHD FAZDARUDDIN BIN MOHD BASRI", "employeeId": "00011554", "jobTitle": "PEM. TADBIR PEKERANIAN/OPERASI", "deptName": "PEJ CAW LEMBAH PANTAI", "nric": "781224085061", "roleName": "Requestor", "systemName": "DBKL Single-Sign-On System" },
+      { "fullName": "NUR AIN BINTI ADNAN", "employeeId": "00010129", "jobTitle": "PEM. TADBIR PEKERANIAN/OPERASI", "deptName": "PE (PEMB. SOSIO-EKONOMI)", "nric": "830617145334", "roleName": "Requestor", "systemName": "DBKL Single-Sign-On System" },
+      { "fullName": "NOR AZURA BINTI BAHARIM", "employeeId": "00009440", "jobTitle": "PENOLONG PEGAWAI TADBIR", "deptName": "JBT PERANCANGAN KORPORAT", "nric": "781230145534", "roleName": "Requestor", "systemName": "DBKL Single-Sign-On System" },
+      { "fullName": "NORZALIZA BINTI MOHAMED SHARI", "employeeId": "00012226", "jobTitle": "PEMBANTU TADBIR (KEWANGAN)", "deptName": "JBT PENGURUSAN SUMBER MANUSIA", "nric": "860628565008", "roleName": "Requestor", "systemName": "DBKL Single-Sign-On System" },
+      { "fullName": "FARILA BINTI MUSA", "employeeId": "00014266", "jobTitle": "PEMBANTU TADBIR (KEWANGAN)", "deptName": "JBT KAWALAN BANGUNAN", "nric": "860429565056", "roleName": "Requestor", "systemName": "DBKL Single-Sign-On System" },
+      { "fullName": "MUHAMMAD FAIZUDDIN BIN MD NOR", "employeeId": "00020970", "jobTitle": "JURUTERA (AWAM)", "deptName": "JBT PLAKSANAAN PROJ & PEN. BGN", "nric": "930504115567", "roleName": "Requestor", "systemName": "DBKL Single-Sign-On System" },
+      { "fullName": "MOHD HAZILAN BIN ZAMMERI", "employeeId": "00015811", "jobTitle": "PEM. TADBIR PEKERANIAN/OPERASI", "deptName": "PEJ CAW SEGAMBUT", "nric": "890530035479", "roleName": "Requestor", "systemName": "DBKL Single-Sign-On System" },
+      { "fullName": "MOHD ZAHURIN BIN MUSTAPA", "employeeId": "00006785", "jobTitle": "PEM. TADBIR PEKERANIAN/OPERASI", "deptName": "PEJ CAW BATU", "nric": "731031085887", "roleName": "Requestor", "systemName": "DBKL Single-Sign-On System" },
+      { "fullName": "MOHD YUSKHALILIE BIN YUNUS", "employeeId": "00009933", "jobTitle": "PENOLONG PEGAWAI TADBIR", "deptName": "JBT PENGURUSAN MAKLUMAT", "nric": "840218145379", "roleName": "Requestor", "systemName": "DBKL Single-Sign-On System" },
+      { "fullName": "SITI NORBAINUN BINTI MOHAMAD RODZI", "employeeId": "00017288", "jobTitle": "PENOLONG PEGAWAI TADBIR", "deptName": "JBT PRANCANGAN EKO & PBANGUNAN", "nric": "900918146438", "roleName": "Requestor", "systemName": "DBKL Single-Sign-On System" },
+      { "fullName": "MOHAMAD KHUZAIRI BIN MOHD YUSRI", "employeeId": "00019954", "jobTitle": "PENOLONG PEGAWAI TADBIR", "deptName": "JBT PENGUATKUASAAN", "nric": "950427075095", "roleName": "Requestor", "systemName": "DBKL Single-Sign-On System" },
+      { "fullName": "MOHD MUBASHSYIR BIN ZULKIFLI MARTIN", "employeeId": "00019397", "jobTitle": "JURUTERA (MEKANIKAL)", "deptName": "JBT KEJ. MEKANIKAL & ELEKTRIKL", "nric": "890318146227", "roleName": "Requestor", "systemName": "DBKL Single-Sign-On System" },
+      { "fullName": "ZATIL BAYANI ADNI ALYANI BT MOHAMED SAMSUDIN", "employeeId": "00014256", "jobTitle": "PEMBANTU TADBIR (KEWANGAN)", "deptName": "JBT AUDIT DALAM", "nric": "860804295028", "roleName": "Requestor", "systemName": "DBKL Single-Sign-On System" },
+      { "fullName": "MOHD ASRI BIN MOHD SHARIF", "employeeId": "00006611", "jobTitle": "PEMBANTU TADBIR (KEWANGAN)", "deptName": "PEJ CAW CHERAS", "nric": "730201085851", "roleName": "Requestor", "systemName": "DBKL Single-Sign-On System" },
+      { "fullName": "NORSHUHADA BINTI JAAFAR", "employeeId": "00013525", "jobTitle": "PEM. TADBIR PEKERANIAN/OPERASI", "deptName": "PEJ CAW SEPUTEH", "nric": "870127146146", "roleName": "Requestor", "systemName": "DBKL Single-Sign-On System" },
+      { "fullName": "SALMIWATI BINTI HALIMI", "employeeId": "00008768", "jobTitle": "PEMBANTU TADBIR (KEWANGAN)", "deptName": "PEJ CAW BUKIT BINTANG", "nric": "751110145858", "roleName": "Requestor", "systemName": "DBKL Single-Sign-On System" },
+      { "fullName": "SHAZWAN BIN SHAFIEE", "employeeId": "00019298", "jobTitle": "PENOLONG PEGAWAI TADBIR", "deptName": "JBT PENGUATKUASAAN", "nric": "931231105025", "roleName": "Requestor", "systemName": "DBKL Single-Sign-On System" },
+      { "fullName": "AMEER BIN MAMAT", "employeeId": "00008248", "jobTitle": "PENOLONG PEGAWAI TADBIR", "deptName": "PEJ CAW TITIWANGSA", "nric": "730117045419", "roleName": "Requestor", "systemName": "DBKL Single-Sign-On System" },
+      { "fullName": "MUHAMMAD SYAZWI BIN KHUSAIRI", "employeeId": "00020949", "jobTitle": "JURUTERA (AWAM)", "deptName": "JBT PLAKSANAAN PROJ & PEN. BGN", "nric": "960310025755", "roleName": "Requestor", "systemName": "DBKL Single-Sign-On System" },
+      { "fullName": "NUR NADHIRAH BINTI AHMAD", "employeeId": "00019303", "jobTitle": "PEGAWAI TADBIR", "deptName": "PE PENGURUSAN", "nric": "920704145614", "roleName": "Requestor", "systemName": "DBKL Single-Sign-On System" },
+      { "fullName": "MUHAMMAD ZULFADLI BIN ZUHERMAN", "employeeId": "00013620", "jobTitle": "JURUTERA (ELEKTRIK)", "deptName": "JBT KEJ. MEKANIKAL & ELEKTRIKL", "nric": "821003145423", "roleName": "Requestor", "systemName": "DBKL Single-Sign-On System" },
+      { "fullName": "NARULHAZITA BINTI MOHD TAJUDDIN", "employeeId": "00013550", "jobTitle": "PEM. TADBIR PEKERANIAN/OPERASI", "deptName": "PE (PERANCANGAN)", "nric": "850502086416", "roleName": "Requestor", "systemName": "DBKL Single-Sign-On System" },
+      { "fullName": "IZZATUL AINI BINTI IBRAHIM", "employeeId": "00015314", "jobTitle": "PEGAWAI TADBIR", "deptName": "JBT PERANCANGAN KORPORAT", "nric": "850801145068", "roleName": "Requestor", "systemName": "DBKL Single-Sign-On System" },
+      { "fullName": "ROSMAN BIN ROSLI", "employeeId": "00019214", "jobTitle": "AKAUNTAN", "deptName": "JABATAN KEWANGAN", "nric": "910622085989", "roleName": "Requestor", "systemName": "DBKL Single-Sign-On System" },
+      { "fullName": "SITI NUR AQILAH BINTI MIHAD", "employeeId": "00016606", "jobTitle": "AKAUNTAN", "deptName": "JBT PBGN KOM & KSJHTRAAN BDR", "nric": "890327145998", "roleName": "Requestor", "systemName": "DBKL Single-Sign-On System" },
+      { "fullName": "HARITH HAZIQ BIN HASAN", "employeeId": "00020473", "jobTitle": "PENOLONG JURUUKUR BAHAN", "deptName": "JBT UKUR BAHAN", "nric": "940723065335", "roleName": "Requestor", "systemName": "DBKL Single-Sign-On System" },
+      { "fullName": "NORHAYATI BINTI MOHD ROSLY", "employeeId": "00009887", "jobTitle": "PEM. TADBIR PEKERANIAN/OPERASI", "deptName": "PE (PENGURUSAN PROJEK)", "nric": "810615105226", "roleName": "Requestor", "systemName": "DBKL Single-Sign-On System" },
+      { "fullName": "NOR SHALINA BINTI ABU BAKAR", "employeeId": "00013653", "jobTitle": "PEMBANTU TADBIR (KEWANGAN)", "deptName": "PEJ CAW SETIAWANGSA", "nric": "870902565748", "roleName": "Requestor", "systemName": "DBKL Single-Sign-On System" },
+      { "fullName": "NOR SHAZANA AZURA BINTI MOHAMED NOR", "employeeId": "00011521", "jobTitle": "PEMBANTU TADBIR (KEWANGAN)", "deptName": "JBT PERANCANGAN BANDARAYA", "nric": "830531145106", "roleName": "Requestor", "systemName": "DBKL Single-Sign-On System" },
+      { "fullName": "NOOR ADHLINA BINTI MOHD NOH @ RAHIM", "employeeId": "00012556", "jobTitle": "PEMBANTU TADBIR (KEWANGAN)", "deptName": "JABATAN KEWANGAN", "nric": "850827045030", "roleName": "Requestor", "systemName": "DBKL Single-Sign-On System" },
+      { "fullName": "NOORDIANA BINTI JAMIL", "employeeId": "00018807", "jobTitle": "PEMBANTU TADBIR (KEWANGAN)", "deptName": "JBT PENGURUSAN SUMBER MANUSIA", "nric": "810811145970", "roleName": "Requestor", "systemName": "DBKL Single-Sign-On System" },
+      { "fullName": "NOOR ZEEHA BT ZAKARIA", "employeeId": "00014251", "jobTitle": "PEMBANTU TADBIR (KEWANGAN)", "deptName": "JBT PENTADBIRAN", "nric": "880101025054", "roleName": "Requestor", "systemName": "DBKL Single-Sign-On System" },
+      { "fullName": "SUSMIYATI BINTI MASHUR", "employeeId": "00014614", "jobTitle": "PENOLONG PEGAWAI TADBIR", "deptName": "JBT PENTADBIRAN", "nric": "850612145990", "roleName": "Requestor", "systemName": "DBKL Single-Sign-On System" },
+      { "fullName": "ZAINOL RASHID BIN RAZALI", "employeeId": "00013813", "jobTitle": "PEN. PEG. TEKNOLOGI MAKLUMAT", "deptName": "JABATAN KEWANGAN", "nric": "810107145635", "roleName": "Requestor", "systemName": "DBKL Single-Sign-On System" },
+      { "fullName": "YUSHALIYANA BINTI MOHD YUSUP", "employeeId": "00013125", "jobTitle": "PENOLONG PEGAWAI TADBIR", "deptName": "PEJABAT DATUK BANDAR", "nric": "841102145144", "roleName": "Requestor", "systemName": "DBKL Single-Sign-On System" },
+      { "fullName": "NUR SHAHRIZAN BINTI ABDUL JALAL", "employeeId": "00010555", "jobTitle": "PEGAWAI TEKNOLOGI MAKLUMAT", "deptName": "JBT PENILAIAN & PNGURUSN HARTA", "nric": "800214145762", "roleName": "Requestor", "systemName": "DBKL Single-Sign-On System" },
+      { "fullName": "NUR FATEHA BINTI ABD KADIR", "employeeId": "00019417", "jobTitle": "PENOLONG AKAUNTAN", "deptName": "JBT KEJ. MEKANIKAL & ELEKTRIKL", "nric": "930116146206", "roleName": "Requestor", "systemName": "DBKL Single-Sign-On System" },
+      { "fullName": "NURAMYLIA BINTI RAMLY", "employeeId": "00013608", "jobTitle": "PEM. TADBIR PEKERANIAN/OPERASI", "deptName": "JBT PLESENAN & PEMBGNAN PERNIA", "nric": "880718145224", "roleName": "Requestor", "systemName": "DBKL Single-Sign-On System" },
+      { "fullName": "ZUL HAZIQ BIN ROSLAN", "employeeId": "00015889", "jobTitle": "PEMBANTU TADBIR (KEWANGAN)", "deptName": "JABATAN KEWANGAN", "nric": "910519105443", "roleName": "Requestor", "systemName": "DBKL Single-Sign-On System" },
+      { "fullName": "DZARIFAH BINTI HARON", "employeeId": "00012365", "jobTitle": "PENOLONG PEGAWAI TADBIR", "deptName": "PEJ CAW SETIAWANGSA", "nric": "770513036772", "roleName": "Requestor", "systemName": "DBKL Single-Sign-On System" },
+      { "fullName": "SHAREEN BINTI OMAR", "employeeId": "00011192", "jobTitle": "PENOLONG AKAUNTAN", "deptName": "JABATAN KEWANGAN", "nric": "790213105260", "roleName": "Requestor", "systemName": "DBKL Single-Sign-On System" },
+      { "fullName": "MOHD ALIF BIN MOHD ANUAR", "employeeId": "00015421", "jobTitle": "PEGAWAI TADBIR", "deptName": "JBT PENTADBIRAN", "nric": "880102145293", "roleName": "Requestor", "systemName": "DBKL Single-Sign-On System" },
+      { "fullName": "NAJIHA BINTI AHMAD AHPUAT", "employeeId": "00019194", "jobTitle": "AKAUNTAN", "deptName": "JABATAN KEWANGAN", "nric": "910620085686", "roleName": "Requestor", "systemName": "DBKL Single-Sign-On System" },
+      { "fullName": "NORAISAH BINTI SAHIBULLAH", "employeeId": "00009928", "jobTitle": "PEMBANTU TADBIR (KEWANGAN)", "deptName": "PEJABAT DATUK BANDAR", "nric": "820925145388", "roleName": "Requestor", "systemName": "DBKL Single-Sign-On System" },
+      { "fullName": "HAMISAH BINTI HAMID", "employeeId": "00012405", "jobTitle": "PENOLONG PEGAWAI TADBIR", "deptName": "JBT PERANCANGAN INFRASTRUKTUR", "nric": "790426055324", "roleName": "Requestor", "systemName": "DBKL Single-Sign-On System" },
+      { "fullName": "ZALINA BINTI AHMAD HAMIDEE", "employeeId": "00012110", "jobTitle": "PEGAWAI TADBIR", "deptName": "JBT INTEGRITI", "nric": "770612055872", "roleName": "Requestor", "systemName": "DBKL Single-Sign-On System" },
+      { "fullName": "MOHD. ARIEF BIN KAMARUDIN", "employeeId": "00008189", "jobTitle": "PEGAWAI UNDANG-UNDANG", "deptName": "JBT UNDANG-UNDANG & PENDAKWAAN", "nric": "740327145353", "roleName": "Requestor", "systemName": "DBKL Single-Sign-On System" },
+      { "fullName": "SURIAH BINTI ROSELIN", "employeeId": "00012449", "jobTitle": "PENOLONG AKAUNTAN", "deptName": "PEJ CAW KEPONG", "nric": "840426105216", "roleName": "Requestor", "systemName": "DBKL Single-Sign-On System" },
+      { "fullName": "MALISA BINTI MAZLAN", "employeeId": "00012367", "jobTitle": "PEGAWAI TEKNOLOGI MAKLUMAT", "deptName": "JBT PBGN KOM & KSJHTRAAN BDR", "nric": "820218085304", "roleName": "Requestor", "systemName": "DBKL Single-Sign-On System" },
+      { "fullName": "SHAMSIAH BINTI ABDUL KARIM", "employeeId": "00007102", "jobTitle": "PEM. TADBIR PEKERANIAN/OPERASI", "deptName": "PE (PEMB. SOSIO-EKONOMI)", "nric": "680929085288", "roleName": "Requestor", "systemName": "DBKL Single-Sign-On System" },
+      { "fullName": "ssosuperadmin1", "employeeId": "SOA000", "jobTitle": "-", "deptName": "DCS SUPPORT GROUP", "nric": "ssosuperadmin1", "roleName": "Requestor", "systemName": "DBKL Single-Sign-On System" },
+      { "fullName": "ZURAINI BINTI MOHD ALI", "employeeId": "00007744", "jobTitle": "PEM. TADBIR PEKERANIAN/OPERASI", "deptName": "PE (PERANCANGAN)", "nric": "770305086556", "roleName": "Requestor", "systemName": "DBKL Single-Sign-On System" },
+      { "fullName": "MIMI ARYANI BINTI MUSTAPHA", "employeeId": "00007212", "jobTitle": "PEGAWAI UNDANG-UNDANG", "deptName": "JBT UNDANG-UNDANG & PENDAKWAAN", "nric": "710418115056", "roleName": "Requestor", "systemName": "DBKL Single-Sign-On System" },
+      { "fullName": "NORHAZIQAH BINTI MOHD SANI", "employeeId": "00021799", "jobTitle": "PEM TADBIR (PKERANIAN/OPERASI)", "deptName": "JBT PLESENAN & PEMBGNAN PERNIA", "nric": "000816140226", "roleName": "Requestor", "systemName": "DBKL Single-Sign-On System" },
+      { "fullName": "ATHIRAH BINTI ABDUL RAHIM", "employeeId": "00018647", "jobTitle": "PEN. PEG. TEKNOLOGI MAKLUMAT", "deptName": "JBT PENGURUSAN SUMBER MANUSIA", "nric": "881110565970", "roleName": "Requestor", "systemName": "DBKL Single-Sign-On System" },
+      { "fullName": "SHAZILLA BINTI MD HASSAN", "employeeId": "00014648", "jobTitle": "PENOLONG AKAUNTAN", "deptName": "JBT KBDYAN KSNIAN PLNCNG & SKN", "nric": "810822045000", "roleName": "Requestor", "systemName": "DBKL Single-Sign-On System" },
+      { "fullName": "NURUL LIYANA BINTI RAZALI", "employeeId": "00015951", "jobTitle": "PEGAWAI TADBIR", "deptName": "JBT PRANCANGAN EKO & PBANGUNAN", "nric": "900210145480", "roleName": "Requestor", "systemName": "DBKL Single-Sign-On System" },
+      { "fullName": "NURUL HUDAYU BINTI MOHD YUSOF", "employeeId": "00014016", "jobTitle": "PENOLONG AKAUNTAN", "deptName": "JBT PEMB LANDSKAP & REKREASI", "nric": "861103565106", "roleName": "Requestor", "systemName": "DBKL Single-Sign-On System" },
+      { "fullName": "SUHAIRIAH BINTI MAHMUD", "employeeId": "00012019", "jobTitle": "PENOLONG PEGAWAI TADBIR", "deptName": "JBT PBGN KOM & KSJHTRAAN BDR", "nric": "780214016666", "roleName": "Requestor", "systemName": "DBKL Single-Sign-On System" },
+      { "fullName": "NORITA BINTI MOHD SAID", "employeeId": "00011244", "jobTitle": "PENOLONG AKAUNTAN", "deptName": "JBT KEJ. AWAM & SALIRAN", "nric": "801002145386", "roleName": "Requestor", "systemName": "DBKL Single-Sign-On System" },
+      { "fullName": "NORHASLINA BINTI JAMALUDIN", "employeeId": "00010805", "jobTitle": "PENOLONG PEGAWAI TADBIR", "deptName": "PEJ CAW WANGSA MAJU", "nric": "761114085310", "roleName": "Requestor", "systemName": "DBKL Single-Sign-On System" },
+      { "fullName": "MOHD ALFINAS BIN MOHD KARIM", "employeeId": "00012035", "jobTitle": "PENOLONG PEGAWAI TADBIR", "deptName": "JBT PEMB LANDSKAP & REKREASI", "nric": "831108085403", "roleName": "Requestor", "systemName": "DBKL Single-Sign-On System" },
+      { "fullName": "JULIE BINTI SAHRANI", "employeeId": "00007682", "jobTitle": "PENOLONG PEGAWAI TADBIR", "deptName": "PEJ CAW BATU", "nric": "751229015006", "roleName": "Requestor", "systemName": "DBKL Single-Sign-On System" },
+      { "fullName": "NORHASLIENA BINTI NORDIN", "employeeId": "00020741", "jobTitle": "PEMBANTU TADBIR (KEWANGAN)", "deptName": "PE (PENGURUSAN PROJEK)", "nric": "950923146390", "roleName": "Requestor", "systemName": "DBKL Single-Sign-On System" },
+      { "fullName": "Mohd Hafifi Hafidz", "employeeId": "SOA000", "jobTitle": "-", "deptName": "DCS SUPPORT GROUP", "nric": "850908026149", "roleName": "Requestor", "systemName": "DBKL Single-Sign-On System" },
+      { "fullName": "NOR HAFIZAL BIN MISTAR", "employeeId": "00011221", "jobTitle": "PEM. TADBIR PEKERANIAN/OPERASI", "deptName": "PEJ CAW WANGSA MAJU", "nric": "830625105455", "roleName": "Requestor", "systemName": "DBKL Single-Sign-On System" },
+      { "fullName": "MOHAMAD HANIF BIN AMIRUDDIN", "employeeId": "00008760", "jobTitle": "PEM. TADBIR PEKERANIAN/OPERASI", "deptName": "PEJ CAW BANDAR TUN RAZAK", "nric": "811121105917", "roleName": "Requestor", "systemName": "DBKL Single-Sign-On System" },
+      { "fullName": "MAPUZAH BINTI MAZLAN", "employeeId": "00009271", "jobTitle": "PEMBANTU TADBIR (KEWANGAN)", "deptName": "JBT PERANCANGAN KORPORAT", "nric": "820221145128", "roleName": "Requestor", "systemName": "DBKL Single-Sign-On System" },
+      { "fullName": "MOHD RAZES BIN TARIMIN", "employeeId": "00010870", "jobTitle": "PENOLONG AKAUNTAN", "deptName": "JABATAN KEWANGAN", "nric": "800424016483", "roleName": "Requestor", "systemName": "DBKL Single-Sign-On System" },
+      { "fullName": "NUR AFIZAH BINTI AZMI", "employeeId": "00018229", "jobTitle": "PEM. TADBIR PEKERANIAN/OPERASI", "deptName": "JBT PENILAIAN & PNGURUSN HARTA", "nric": "870910045224", "roleName": "Requestor", "systemName": "DBKL Single-Sign-On System" },
+      { "fullName": "NORHASLINDA BT HAMIDUN", "employeeId": "00012954", "jobTitle": "PEN. PEG. TEKNOLOGI MAKLUMAT", "deptName": "JABATAN KEWANGAN", "nric": "861007436208", "roleName": "Requestor", "systemName": "DBKL Single-Sign-On System" },
+      { "fullName": "FAIZATUL ANIS BINTI MOHD SAID", "employeeId": "00013048", "jobTitle": "PENOLONG PEGAWAI TADBIR", "deptName": "JBT PENGURUSAN SUMBER MANUSIA", "nric": "860525386306", "roleName": "Requestor", "systemName": "DBKL Single-Sign-On System" },
+      { "fullName": "NORAIDA BINTI MAHADI", "employeeId": "00012666", "jobTitle": "PENOLONG PEGAWAI TADBIR", "deptName": "PEJ CAW SEGAMBUT", "nric": "810223055362", "roleName": "Requestor", "systemName": "DBKL Single-Sign-On System" }
+    ];
 
     const state = {
       search: "",
@@ -1354,8 +522,7 @@
       job: "",
       role: "",
       quickFilter: "requestor",
-      hideNric: true,
-      viewMode: "table"
+      hideNric: true
     };
 
     const searchInput = document.getElementById("searchInput");
@@ -1364,11 +531,8 @@
     const roleFilter = document.getElementById("roleFilter");
     const chipAll = document.getElementById("chipAll");
     const chipRequestor = document.getElementById("chipRequestor");
-    const nricStatusIndicator = document.getElementById("nricStatusIndicator");
-    const viewTableBtn = document.getElementById("viewTableBtn");
     const exportCsvBtn = document.getElementById("exportCsvBtn");
     const resetBtn = document.getElementById("resetBtn");
-    const cardsContainer = document.getElementById("cardsContainer");
     const tableContainer = document.getElementById("tableContainer");
     const tableBody = document.getElementById("tableBody");
     const emptyState = document.getElementById("emptyState");
@@ -1385,13 +549,6 @@
         .replace(/>/g, "&gt;")
         .replace(/"/g, "&quot;")
         .replace(/'/g, "&#39;");
-    }
-
-    function formatNric(nric) {
-      if (state.hideNric) {
-        return `<span class="nric-masked">Disembunyikan</span>`;
-      }
-      return escapeHtml(nric || "-");
     }
 
     function populateDropdowns() {
@@ -1432,8 +589,7 @@
             row.jobTitle,
             row.deptName,
             row.roleName,
-            row.systemName,
-            !state.hideNric ? row.nric : ""
+            row.systemName
           ]
             .join(" ")
             .toLowerCase();
@@ -1457,58 +613,40 @@
       statTotalRows.textContent = MATRIX_DATA.length.toLocaleString();
     }
 
-    function syncNricUi() {
-      state.hideNric = true;
-      nricStatusIndicator.textContent = "NRIC: Disembunyikan";
-    }
-
     function syncQuickChips() {
       chipAll.classList.toggle("active", state.quickFilter === "all");
       chipRequestor.classList.toggle("active", state.quickFilter === "requestor");
     }
 
-    function syncViewMode() {
-      state.viewMode = "table";
-      viewTableBtn.classList.add("is-active");
-      cardsContainer.classList.add("hidden");
-      tableContainer.classList.remove("hidden");
-    }
-
     function render() {
-      syncNricUi();
       syncQuickChips();
-      syncViewMode();
 
       const filtered = getFilteredData();
       updateStats(filtered);
 
       if (filtered.length === 0) {
-        cardsContainer.innerHTML = "";
         tableBody.innerHTML = "";
-        cardsContainer.classList.add("hidden");
         tableContainer.classList.add("hidden");
         emptyState.classList.remove("hidden");
         return;
       }
 
       emptyState.classList.add("hidden");
+      tableContainer.classList.remove("hidden");
 
-        cardsContainer.innerHTML = "";
-        cardsContainer.classList.add("hidden");
-        tableContainer.classList.remove("hidden");
-        tableBody.innerHTML = filtered.map((row, idx) => {
-          const isRequestor = String(row.roleName).trim().toLowerCase() === "requestor";
-          return `
-            <tr>
-              <td>${idx + 1}</td>
-              <td><strong>${escapeHtml(row.fullName)}</strong></td>
-              <td>${escapeHtml(row.employeeId)}</td>
-              <td>${escapeHtml(row.jobTitle)}</td>
-              <td>${escapeHtml(row.deptName)}</td>
-              <td><span class="role-badge ${isRequestor ? "requestor" : ""}">${escapeHtml(row.roleName)}</span></td>
-            </tr>
-          `;
-        }).join("");
+      tableBody.innerHTML = filtered.map((row, idx) => {
+        const isRequestor = String(row.roleName).trim().toLowerCase() === "requestor";
+        return `
+          <tr>
+            <td>${idx + 1}</td>
+            <td><strong>${escapeHtml(row.fullName)}</strong></td>
+            <td>${escapeHtml(row.employeeId)}</td>
+            <td>${escapeHtml(row.jobTitle)}</td>
+            <td>${escapeHtml(row.deptName)}</td>
+            <td><span class="role-badge ${isRequestor ? "requestor" : ""}">${escapeHtml(row.roleName)}</span></td>
+          </tr>
+        `;
+      }).join("");
     }
 
     function exportFilteredCsv() {
@@ -1579,11 +717,6 @@
 
     chipRequestor.addEventListener("click", () => {
       state.quickFilter = "requestor";
-      render();
-    });
-
-    viewTableBtn.addEventListener("click", () => {
-      state.viewMode = "table";
       render();
     });
 
